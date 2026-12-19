@@ -1,5 +1,7 @@
 extends RefCounted
 
+const FOOT_CORNERS=[Vector2(-3,-3),Vector2(3,-3),Vector2(-3,3),Vector2(3,3)]
+
 const ROOM={"keluar":Vector2i(10,10),"foto":Vector2i(3,4),"tas":Vector2i(16,8),"surat":Vector2i(16,4)}
 const OUT={
 	"rumah":Vector2i(26,25),"bibit":Vector2i(19,30),"pintu":Vector2i(44,32),
@@ -57,6 +59,12 @@ func nearest(pos:Vector2,story,spot:Callable):
 
 func valid(cell:Vector2i):
 	return grid.region.has_point(cell) and not grid.is_point_solid(cell)
+
+func feet_fit(point:Vector2)->bool:
+	# Check the whole footprint so diagonal steps can't clip a blocked corner.
+	for offset in FOOT_CORNERS:
+		if not valid(cell(point+offset)):return false
+	return true
 
 func path(start:Vector2i,goal:Vector2i)->Array[Vector2i]:
 	if valid(start) and valid(goal):return grid.get_id_path(start,goal)

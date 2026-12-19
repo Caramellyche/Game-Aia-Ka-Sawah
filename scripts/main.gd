@@ -4,6 +4,7 @@ const Actor=preload("res://scripts/actor.gd")
 const Journal=preload("res://scripts/quest_manager.gd")
 const Trails=preload("res://scripts/trails.gd")
 const Companion=preload("res://scripts/companion_ai.gd")
+const Villager=preload("res://scripts/villager.gd")
 var story=Journal.new()
 var channels=preload("res://scripts/channels.gd").new()
 var trails=Trails.new()
@@ -16,17 +17,23 @@ var jamil=Actor.new()
 @onready var camera=$Kamera
 @onready var hud=$Lapisan/HUD
 var inside=false
+var uni_leaving=false
+var mak_route:Array[Vector2]=[]
+var villagers:Array[Villager]=[]
 var panel="title"
 var time=0.0
 var step_timer=0.0
 var selection=0
+var audio_row=0
 var tip=""
 var tip_time=0.0
 var objects=[]
 var extras={}
-var sounds={}
+var audio=preload("res://scripts/audio.gd").new()
+var sounds=audio.sounds
 var guide=false
-var quiet=false
+var quiet:
+	get:return audio.quiet
 var closing=false
 var water_time=0.0
 var objective_timer=0.0
@@ -37,16 +44,19 @@ var patrol=true
 var backdrop
 var flowers=[]
 var trays=[]
-var reveal=0.0
+var reveal=0
+var letter_time=0.0
+var quest_time=0.0
 var elapsed=0.0
 var scoops=[0,0,0]
 var tray_index=0
-var melody=""
 var last_prompt=""
 const FAMILY=Vector2(276,484)
 const NEED=[1,3,2]
 const NAMES=["Nur","Jamil","Sari"]
 const PUZZLES={"bibit":0,"jembatan":1,"parit":2,"mengalir":3}
+const LETTER_INTERVAL=1.0/35.0
+const PAUSES={",":0.07,".":0.12,"!":0.12,"?":0.12,"…":0.18}
 
 func prop(path,point,layer=0):
 	var sprite=Sprite2D.new()
@@ -68,6 +78,10 @@ func _ready():
 	for pair in [[player,"Adik"],[uni,"Uni"],[mak,"Mak"],[jamil,"Jamil"]]:
 		pair[0].setup(pair[1])
 		scene.add_child(pair[0])
+	for i in Villager.CANAL.size():
+		var worker=Villager.new(i)
+		villagers.append(worker)
+		scene.add_child(worker)
 	extras.gate=prop("props/gate",Vector2(712,535))
 	extras.bak=prop("props/bak_isi",Vector2(744,516))
 	extras.keluarga=prop("props/kering",FAMILY)
@@ -90,15 +104,7 @@ func _ready():
 		var type=["grass","butterfly","leaf","grass","bird"][i%5]
 		var origin=Vector2(58+i*139%838,72+i*53%478)
 		flowers.append([prop("effects/"+type,origin),origin,type])
-	for id in ["pagi","pamit","tap","langkah","kayu","burung","air","angin","tuang"]:
-		var sound=AudioStreamPlayer.new()
-		sound.stream=load("res://assets/audio/"+id+".wav")
-		sound.volume_db={"air":-30,"angin":-22,"tap":-18,"burung":-12}.get(id,-9)
-		add_child(sound)
-		sounds[id]=sound
-	for id in ["angin","air"]:
-		sounds[id].finished.connect(play_sound.bind(id))
-		play_sound(id)
+	add_child(audio)
 	set_area(false)
 	player.position=Vector2(392,408)
 	uni.position=Vector2(438,408)
@@ -106,28 +112,21 @@ func _ready():
 	hud.game=self
 	hud.queue_redraw()
 
-func play_sound(id):
-	if not quiet and DisplayServer.get_name()!="headless":sounds[id].play()
-
-func music(id):
-	if melody==id:return
-	if melody!="":sounds[melody].stop()
-	melody=id
-	if id!="":play_sound(id)
-
 func _notification(what):
 	if what!=NOTIFICATION_WM_CLOSE_REQUEST or closing or not is_inside_tree():return
 	closing=true
-	quiet=true
+	audio.quiet=true
 	set_process(false)
 	set_process_unhandled_key_input(false)
 	for sound in sounds.values():sound.stop()
-	# Let the audio mixer release both looping tracks before teardown.
+	# Let the mixer release the streams before teardown.
 	await get_tree().create_timer(0.15).timeout
 	get_tree().quit()
 
 func start():
 	story=Journal.new()
+	uni_leaving=false
+	mak_route.clear()
 	panel=""
 	guide=false
 	set_area(true)
@@ -140,6 +139,7 @@ func spot(key):
 
 func set_area(is_room):
 	inside=is_room
+	audio.stop_work()
 	hint_path.clear()
 	tip_time=0
 	player.clip=0
@@ -147,14 +147,13 @@ func set_area(is_room):
 	backdrop.texture=load("res://assets/map/room.png" if inside else "res://assets/map/world.png")
 	for obj in objects:obj.visible=not inside
 	for fx in flowers:fx[0].visible=not inside
-	mak.visible=not inside
 	jamil.visible=not inside
-	mak.position=Vector2(680,216)
 	jamil.position=Vector2(152,231)
 	player.position=Vector2(160,136) if inside else Vector2(424,408)
-	uni.position=Vector2(207,124) if inside else Vector2(456,408)
 	player.direction=0
-	uni.direction=0
+	if not uni_leaving:
+		uni.position=Vector2(207,124) if inside else Vector2(456,408)
+		uni.direction=0
 	ai.reset(uni,trails)
 	refresh()
 	if story.done("temu") and not story.done("pintu") and not inside:ai.gate()
@@ -164,17 +163,22 @@ func refresh():
 	trails.update(inside,story)
 	hint_path.clear()
 	var dawn=story.done("pagi")
-	uni.visible=not dawn or (not story.talk.is_empty() and story.talk[0][0]=="Uni")
+	uni.visible=not dawn or (uni_leaving and not inside)
 	for tray in trays:tray.visible=not inside
 	mak.visible=not inside or (inside and (not story.done("tas") or (story.done("pulang") and not story.done("pamit"))))
-	mak.position=Vector2(113,110) if inside else Vector2(680,216)
-	if not inside and story.done("hilir_pagi"):mak.position=Vector2(328,469)
+	if mak_route.is_empty():
+		mak.direction=Actor.Facing.DOWN
+		if inside:mak.position=Vector2(113,110)
+		elif story.done("hilir_pagi"):mak.position=Vector2(328,469)
+		elif not story.done("jembatan"):
+			mak.position=Vector2(584,120)
+			mak.direction=Actor.Facing.LEFT
+		else:mak.position=trails.center(Trails.OUT.mak)
 	if dawn:jamil.position=Vector2(719,218)
-	if story.done("pulang") and not dawn:music("pamit")
-	elif panel=="title" or (inside and not story.done("keluar")) or story.done("mengalir"):music("pagi")
-	else:music("")
-	sounds.air.volume_db=-50 if inside else -24
-	sounds.angin.volume_db=-42 if inside else -16
+	for worker in villagers:worker.refresh(inside,story)
+	audio.select_music(story)
+	if inside:sounds.air.volume_db=-80
+	sounds.angin.volume_db=audio.LEVELS_DB.angin-(26 if inside else 0)
 	player.cargo=null
 	if not inside:
 		if story.bag.has("bambu"):player.cargo=preload("res://assets/items/bambu.png")
@@ -211,14 +215,21 @@ func route_to(key):
 	return trails.path(trails.cell(player.position),trails.cell(spot(key)))
 
 func nearby():
-	return trails.nearest(player.position,story,spot)
+	var key=trails.nearest(player.position,story,spot)
+	if key=="mak" and not mak_route.is_empty():return ""
+	return key
 
 func close_text():
 	story.talk.clear()
 	reveal=0
-	if story.done("pagi"):uni.visible=false
+	letter_time=0.0
+	quest_time=0.0
+	sounds.blip.stop()
+	sounds.isak.stop()
+	audio.select_music(story)
 	if inside and not story.done("tas"):mak.visible=false
 	if story.done("tamat"):panel="end"
+	elif last_prompt=="jembatan":open_board(PUZZLES.jembatan)
 	elif last_prompt=="simpang" and not story.done("simpang"):panel="reply"
 	last_prompt=""
 
@@ -226,16 +237,29 @@ func message(text):
 	tip=text
 	tip_time=3.0
 
+func quest_complete():
+	quest_time=0.8
+	audio.play("selesai")
+
+func finishing_puzzle():
+	return quest_time>0 and panel in ["channels","water"]
+
 func interact(key,solved=false):
 	if key=="":
 		message("Dekati benda atau orang. Tekan M untuk jejak tujuan.")
 		return
 	var step=story.task()[0]
+	if key=="mak" and step=="jembatan":key="jembatan"
 	var correct=story.objective()==key
 	if story.carrying() and not correct:
 		message("Bawa ember ke tanda emas di pematang.")
 		return
 	if correct and not solved and PUZZLES.has(step):
+		if step=="jembatan" and not story.done("siap_titian"):
+			story.flags.siap_titian=true
+			last_prompt=step
+			story.tell("siap_titian")
+			return
 		open_board(PUZZLES[step])
 		return
 	if correct and step=="pintu":
@@ -251,10 +275,16 @@ func interact(key,solved=false):
 		return
 	if correct and step=="siram" and not solved:
 		panel="water"
+		quest_time=0.0
 		tip_time=0
 		return
 	var old_area=inside
+	var bonus_before=story.bonus_count()
 	story.act(key)
+	if correct and step=="jembatan":
+		# Keep to the titian and the bend in the dirt path above the bamboo.
+		mak_route=[Vector2(584,104),Vector2(712,104),Vector2(712,216),trails.center(Trails.OUT.mak)]
+	if correct and step in ["jembatan","parit"]:audio.stop_work()
 	if key=="keluar" and story.done("keluar"):set_area(false)
 	elif key=="rumah":set_area(true)
 	else:refresh()
@@ -267,13 +297,14 @@ func interact(key,solved=false):
 		move_uni(0)
 	if correct and step=="siram":
 		ai.reset(uni,trails)
-		play_sound("tuang")
+		audio.play("tuang")
 	if correct and step=="mengalir":
 		water_time=0
-		play_sound("tuang")
+		audio.play("tuang")
 	if correct and step=="pagi":
+		uni_leaving=true
 		uni.visible=true
-		uni.direction=3
+		uni.direction=Actor.Facing.LEFT
 	if correct and step=="pamit":mak.visible=false
 	if old_area==inside:
 		var anim="pickup" if story.reward!="" else "interact"
@@ -283,10 +314,13 @@ func interact(key,solved=false):
 		if correct and step=="mengalir":anim="lever"
 		player.action(anim,"" if step=="pintu" else story.reward)
 	if story.reward!="":message("+ "+story.ITEMS[story.reward][0])
-	play_sound("tap")
+	if not solved:
+		if story.done(step) or story.bonus_count()>bonus_before:quest_complete()
+		else:audio.play("tap")
 
 func open_board(index):
 	channels.begin(index)
+	quest_time=0.0
 	tip_time=0
 	panel="channels"
 
@@ -302,13 +336,8 @@ func press_board(k):
 		KEY_E,KEY_SPACE:
 			channels.turn()
 			tip_time=0
-			play_sound("tap")
-		KEY_ENTER:
-			if not channels.connected():
-				message("Ujungnya belum tersambung.")
-				return
-			panel=""
-			interact(story.objective(),true)
+			if channels.connected():quest_complete()
+			else:audio.play("tap")
 
 func water_key(k):
 	tip_time=0
@@ -317,28 +346,31 @@ func water_key(k):
 		KEY_LEFT,KEY_A:tray_index=posmod(tray_index-1,3)
 		KEY_RIGHT,KEY_D:tray_index=(tray_index+1)%3
 		KEY_UP,KEY_W,KEY_E:
-			if scoops[0]+scoops[1]+scoops[2]<6:scoops[tray_index]+=1
-			else:message("Sudah enam. Tekan S untuk mengambil kembali satu gayung.")
-		KEY_DOWN,KEY_S:scoops[tray_index]=maxi(0,scoops[tray_index]-1)
-		KEY_ENTER:
-			if scoops==NEED:
-				panel=""
-				interact("hilir",true)
-			else:message("Cek lagi. Satu gayung untuk tiap baris yang kering.")
-	play_sound("tap")
+			if scoops[0]+scoops[1]+scoops[2]>=6:return
+			scoops[tray_index]+=1
+			audio.play("gayung",randf_range(0.94,1.08))
+			if scoops==NEED:quest_complete()
+			return
+		KEY_DOWN,KEY_S:
+			if scoops[tray_index]>0:
+				scoops[tray_index]-=1
+				audio.play("ciduk",randf_range(0.94,1.08))
+			return
+		_:return
+	audio.play("tap")
 
 func _unhandled_key_input(event):
 	if not event.pressed or event.echo:return
 	var k=event.keycode
 	if k==KEY_V:
-		quiet=not quiet
-		for s in sounds.values():s.stream_paused=quiet
-		if not quiet and melody!="" and not sounds[melody].playing:play_sound(melody)
+		audio.toggle_mute()
 		return
+	if finishing_puzzle():return
 	if panel=="reply":
 		if k in [KEY_1,KEY_2]:
 			panel=""
 			story.reply(1 if k==KEY_1 else 2)
+			quest_complete()
 			uni.cargo=null
 			extras.ember.visible=true
 			tip_time=0
@@ -358,15 +390,26 @@ func _unhandled_key_input(event):
 		return
 	if not story.talk.is_empty():
 		if k in [KEY_SPACE,KEY_ENTER,KEY_E]:
+			sounds.blip.stop()
+			letter_time=0.0
 			if reveal<story.talk[0][1].length():
 				reveal=story.talk[0][1].length()
 				return
 			story.talk.pop_front()
 			reveal=0
 			if story.talk.is_empty():close_text()
-			play_sound("tap")
+			audio.advance_dialogue(story)
+		return
+	if panel=="pause":
+		match k:
+			KEY_ESCAPE:panel=""
+			KEY_W,KEY_UP:audio_row=posmod(audio_row-1,audio.BUSES.size())
+			KEY_S,KEY_DOWN:audio_row=(audio_row+1)%audio.BUSES.size()
+			KEY_A,KEY_LEFT:audio.adjust_volume(audio_row,-10)
+			KEY_D,KEY_RIGHT:audio.adjust_volume(audio_row,10)
 		return
 	if k==KEY_ESCAPE:
+		audio_row=0
 		panel="pause" if panel=="" else ""
 	elif k==KEY_Q:panel="" if panel=="journal" else "journal"
 	elif k==KEY_TAB:
@@ -381,6 +424,13 @@ func _unhandled_key_input(event):
 
 func move_camera():
 	camera.position=Vector2(160,96) if inside else player.position.clamp(Vector2(240,152),Vector2(720,456)).round()
+
+func move_mak(delta):
+	var previous=mak.position
+	if not mak_route.is_empty():
+		mak.position=previous.move_toward(mak_route[0],delta*60)
+		if mak.position==mak_route[0]:mak_route.pop_front()
+	mak.step(delta,mak.position-previous)
 
 func move_uni(delta):
 	if story.done("pagi"):return
@@ -399,8 +449,9 @@ func walk(delta,vector,sprint):
 		sprint=false
 	var shift=vector.normalized()*minf(4.0,delta*(91.0 if sprint else 55.0))
 	for part in [Vector2(shift.x,0),Vector2(0,shift.y)]:
+		if part==Vector2.ZERO:continue
 		var next=player.position+part
-		if trails.valid(trails.cell(next+part.normalized()*3)):
+		if trails.feet_fit(next):
 			player.position=next
 	if story.carrying():
 		player.position=Vector2(clampf(player.position.x,384,712),520)
@@ -409,9 +460,9 @@ func walk(delta,vector,sprint):
 		step_timer-=delta
 		if step_timer<=0:
 			step_timer=0.21 if sprint else 0.34
-			play_sound("kayu" if inside else "langkah")
 			var cell=trails.cell(player.position)
-			var splash=not inside and (cell.x==40 and cell.y in range(26,32) or player.position.x>730)
+			var splash=not inside and cell.x==40 and cell.y in range(26,32)
+			audio.step(inside,splash,story.carrying())
 			var dust=prop("effects/"+("splash" if splash else "dust"),player.position)
 			var tween=create_tween()
 			tween.tween_property(dust,"modulate:a",0.0,0.3)
@@ -444,31 +495,58 @@ func update_trail(delta):
 	if ai.arrived and not story.done("ranting") and objective_timer>12 and objective_timer-delta<=12:
 		message("Uni menunggu di bak. Singkirkan kayu di tikungan.")
 
+func reveal_line(delta):
+	var line=story.talk[0]
+	var text: String=line[1]
+	if reveal>=text.length():return
+	var before=reveal
+	letter_time+=delta
+	while letter_time>=LETTER_INTERVAL and reveal<text.length():
+		letter_time-=LETTER_INTERVAL+PAUSES.get(text[reveal],0.0)
+		reveal+=1
+	if reveal>before:audio.speak(line,before,reveal)
+
 func _process(delta):
 	time+=delta
 	hud.queue_redraw()
 	queue_redraw()
+	audio.mix_music(delta,story)
 	if panel=="title":
 		player.step(delta)
 		uni.step(delta)
 		return
 	if panel not in ["pause","end","bag","journal"]:elapsed+=delta
-	if not story.talk.is_empty():reveal=minf(reveal+delta*35,story.talk[0][1].length())
+	if not inside and panel!="pause":
+		var flowing=story.done("mengalir")
+		if flowing:water_time+=delta
+		audio.water(delta,player.position,extras.bak.position,flowing or not story.done("pintu"),flowing,water_front())
+	var finishing=finishing_puzzle()
+	quest_time=maxf(0.0,quest_time-delta)
+	if finishing:
+		if quest_time==0:
+			panel=""
+			interact(story.objective(),true)
+		return
+	if not story.talk.is_empty():reveal_line(delta)
 	tip_time-=delta
+	if not inside and panel=="":
+		for worker in villagers:worker.tick(delta,player.position,audio,not story.talk.is_empty())
+	if uni_leaving and panel=="":
+		uni.step(delta,Vector2.LEFT)
+		uni.position.x-=delta*42
+		if uni.position.x+uni.body.get_rect().end.x<=0:
+			uni_leaving=false
+			uni.visible=false
 	if panel!="" or not story.talk.is_empty():
 		player.step(delta)
-		if story.done("pagi") and uni.visible and not story.talk.is_empty():
-			uni.step(delta,Vector2.LEFT)
-			uni.position.x-=delta*42
-			uni.visible=uni.position.x>304
-		else:uni.step(delta)
+		if not uni_leaving:uni.step(delta)
 		return
 	var vector=Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
 	walk(delta,vector,Input.is_key_pressed(KEY_SHIFT))
 	move_camera()
 	if not inside:
 		move_uni(delta)
-		mak.step(delta)
+		move_mak(delta)
 		var dest=Vector2(184 if patrol else 136,232)
 		var last=jamil.position
 		if not story.done("pagi") and jamil.position.distance_to(player.position)>48:
@@ -484,18 +562,19 @@ func _process(delta):
 			fx[0].position=fx[0].position.move_toward(fx[1]+(Vector2(25,-45) if near and fly else Vector2.ZERO),delta*40)
 			fx[0].rotation=sin(time*6+fx[1].x)*(0.35 if near or fly else 0.08)
 			if fx[2]=="leaf":fx[0].position=fx[1]+Vector2(7*sin(time),fmod(time*12+fx[1].y,50))
-		if fmod(time,14.0)<delta:play_sound("burung")
-		if story.done("mengalir"):water_time+=delta
+		if fmod(time,14.0)<delta:audio.play("burung")
 		for obj in objects:
 			var gap=obj.position-player.position
 			obj.modulate.a=0.5 if gap.y>=0 and gap.y<obj.texture.get_height() and abs(gap.x)<obj.texture.get_width()*0.48 else 1.0
-	sounds.air.volume_db=-50 if inside else clampf(-8-abs(player.position.x-780)*0.065,-40,-8)
 	update_trail(delta)
+
+func water_front():
+	return maxf(310,710-water_time*190)
 
 func _draw():
 	if inside:return
 	if story.done("mengalir"):
-		var end_x=maxf(310,710-water_time*190)
+		var end_x=water_front()
 		draw_line(Vector2(710,550),Vector2(end_x,550),Color("3cc5c0"),6)
 		for i in range(20):
 			var x=708-fmod(i*20+time*38,400)

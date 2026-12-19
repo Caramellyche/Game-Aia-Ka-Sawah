@@ -38,6 +38,11 @@ func press(code):
 		tick(0.22)
 	super.press(code)
 
+func finish_puzzle():
+	puzzle_seconds+=0.81
+	tick(0.81)
+	check(game.panel=="" and not q.talk.is_empty(), "puzzle closes automatically")
+
 func walk_to(key):
 	for i in 160:
 		var path=game.route_to(key)
@@ -83,10 +88,10 @@ func run():
 					"channels":board(game.channels.stage)
 					"reply":press(KEY_1)
 					"water":
-						for count in [1,3,2]:
-							for i in count:press(KEY_W)
-							press(KEY_D)
-						press(KEY_ENTER)
+						for tray in 3:
+							if tray>0:press(KEY_D)
+							for i in [1,3,2][tray]:press(KEY_W)
+						finish_puzzle()
 				advance()
 			if errors:break
 		check(game.panel=="end" and q.bonus_count()==0,"main story only")

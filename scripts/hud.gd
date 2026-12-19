@@ -6,8 +6,12 @@ const INK=Color("281d2a")
 const WOOD=Color("502b31")
 const MINT=Color("a5efb5")
 const MUTED=Color("e1b68c")
+const PIXEL_FONT = preload("res://assets/fonts/PixelifySans.ttf")
+const DIALOGUE_WIDTH := 650.0
+const DIALOGUE_SIZE := 20
+const SUBTITLE_SIZE := 18
 var game
-var font=ThemeDB.fallback_font
+var font: Font = PIXEL_FONT
 var textures={}
 
 func rect(x,y,w,h,c):
@@ -132,7 +136,7 @@ func channels(board):
 	var info=board.BOARDS[stage]
 	var flowing=[MINT,AMBER,Color("ee9753"),Color("61dbeb")][stage]
 	text(board.TITLES[stage],95,108,28,AMBER)
-	text("Esc   Simpan & kembali",665,104,16,MUTED)
+	if not game.finishing_puzzle():text("Esc   Simpan & kembali",665,104,16,MUTED)
 	rect(95,131,770,2,WOOD)
 	for i in range(12):
 		var p=Vector2(193+(i%4)*80,219+floori(i/4.0)*80)
@@ -157,15 +161,17 @@ func channels(board):
 	text("Catatan Mak" if stage>=2 else "Catatan Uni",584,197,20,AMBER)
 	para(board.NOTES[stage],584,235,273,17)
 	para("Putar keping dari kiri. Ikuti warna yang menyala. Tidak semua keping harus dipakai." if stage<3 else "Keempat lajur harus terisi. Mulai dan akhiri di baris atas.",584,340,270,16,MUTED)
-	var status="Tersambung! Tekan Enter." if board.connected() else "Terhubung: %d%s"%[board.wet.size()," / 12" if stage==3 else " keping"]
-	mid(game.tip if game.tip_time>0 else status,315,464,17,MINT)
+	var status="Tersambung!" if board.connected() else "Terhubung: %d%s"%[board.wet.size()," / 12" if stage==3 else " keping"]
+	mid(status,315,464,17,MINT)
 	rect(95,484,770,2,WOOD)
-	mid("WASD / Panah    Pilih keping          E / Spasi    Putar          Enter    Periksa",480,523,17)
+	if game.finishing_puzzle():mid("Quest selesai!",480,523,22,AMBER)
+	else:mid("WASD / Panah    Pilih keping          E / Spasi    Putar",480,523,17)
 
 func water():
 	panel(80,47,800,510)
+	var solved=game.finishing_puzzle()
 	text("Satu ember terakhir",121,103,28,AMBER)
-	text("Esc   Kembali",720,101,16,MUTED)
+	if not solved:text("Esc   Kembali",720,101,16,MUTED)
 	var rest=6-game.scoops[0]-game.scoops[1]-game.scoops[2]
 	pic("items/"+("kosong" if rest==0 else "jernih"),119,124,44)
 	text("Sisa di ember: %d gayung"%rest,177,153,18)
@@ -178,15 +184,84 @@ func water():
 		rect(x+4,192,218,206,INK)
 		mid(game.NAMES[i],x+113,225,21,PAPER)
 		for row in 3:
-			var dry=row<game.NEED[i]
+			var dry=not solved and row<game.NEED[i]
 			var y=244+row*29
 			rect(x+20,y,186,24,Color("985833") if dry else Color("266458"))
 			for seed in 5:pic("items/bibit",x+23+seed*20,y+1,22)
 			text("Kering" if dry else "Lembap",x+132,y+17,13)
 		mid("%d gayung"%game.scoops[i],x+113,376,19,AMBER if game.tray_index==i else PAPER)
-	mid(game.tip if game.tip_time>0 else "Satu gayung per baris kering. Atur dulu, lalu tekan Enter untuk menyiram.",480,448,17,MINT)
+	var hint="Satu gayung per baris kering. Bibit akan tersiram otomatis."
+	if rest==0:hint="Cek lagi pembagiannya. Tekan S untuk mengambil kembali satu gayung."
+	if solved:hint="Pembagian air sudah tepat!"
+	mid(hint,480,448,17,MINT)
 	rect(123,472,713,2,WOOD)
-	mid("A / D   Pilih nampan       W / S   Tambah atau kurangi       Enter   Siram",480,516,17)
+	if solved:mid("Quest selesai!",480,516,22,AMBER)
+	else:mid("A / D   Pilih nampan       W / S   Tambah atau kurangi",480,516,17)
+
+func dialogue(line: Array) -> void:
+	var body := str(line[1])
+	var subtitle := str(line[3]) if line.size() > 3 else ""
+	var body_height := ceili(PIXEL_FONT.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, DIALOGUE_WIDTH, DIALOGUE_SIZE).y)
+	var subtitle_height := 0
+	if not subtitle.is_empty():
+		subtitle_height = ceili(PIXEL_FONT.get_multiline_string_size(subtitle, HORIZONTAL_ALIGNMENT_LEFT, DIALOGUE_WIDTH, SUBTITLE_SIZE).y)
+	var gap := 24 if subtitle_height > 0 else 0
+	var height := maxi(180, 108 + body_height + gap + subtitle_height)
+	var top := 24 if screen(game.player.position).y > 394 else 588 - height
+	panel(44, top, 872, height)
+
+	var portrait_top := top + floori((height - 126) * 0.5)
+	rect(69, portrait_top, 126, 126, Color("ca803c"))
+	rect(72, portrait_top + 3, 120, 120, Color("f4d290"))
+	pic("portraits/" + line[0] + "/" + line[2], 84, portrait_top + 15, 96)
+
+	var speaker := "Pak Jamil" if line[0] == "Jamil" else str(line[0])
+	draw_string(PIXEL_FONT, Vector2(218, top + 44), speaker, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, AMBER)
+	if game.quest_time>0:text("Quest selesai!",728,top+44,17,MINT)
+	var body_top := top + 60
+	var body_baseline := body_top + PIXEL_FONT.get_ascent(DIALOGUE_SIZE)
+	draw_multiline_string(PIXEL_FONT, Vector2(218, body_baseline), body.left(int(game.reveal)),
+		HORIZONTAL_ALIGNMENT_LEFT, DIALOGUE_WIDTH, DIALOGUE_SIZE, -1, PAPER)
+
+	if not subtitle.is_empty():
+		var divider := body_top + body_height + 10
+		for x in [222, 235, 248]:
+			diamond(x, divider, 3, AMBER)
+		rect(260, divider, 608, 1, Color("985833"))
+		var subtitle_baseline := body_top + body_height + gap + PIXEL_FONT.get_ascent(SUBTITLE_SIZE)
+		draw_multiline_string(PIXEL_FONT, Vector2(218, subtitle_baseline), subtitle,
+			HORIZONTAL_ALIGNMENT_LEFT, DIALOGUE_WIDTH, SUBTITLE_SIZE, -1, MUTED)
+
+	var q = game.story
+	var footer := top + height - 25
+	if q.reward != "" and q.talk.size() == 1:
+		pic("items/" + q.reward, 219, footer - 22, 28)
+		text("+ " + q.ITEMS[q.reward][0], 255, footer, 15, MINT)
+	text("Spasi    Lanjut" if game.reveal >= body.length() else "Spasi    Tampilkan", 728, footer, 15, MUTED)
+
+func pause_menu():
+	var audio=game.audio
+	panel(199,66,562,476)
+	mid("Istirahat sebentar",480,122,27,AMBER)
+	mid("WASD  Jalan     Shift  Lari     E  Periksa",480,161)
+	mid("M  Jejak     Q  Catatan     Tab  Tas",480,190)
+	rect(246,215,468,2,Color("985833"))
+	mid("V  Suara: "+("mati" if game.quiet else "aktif"),480,249,18,MUTED if game.quiet else MINT)
+	for i in audio.BUSES.size():
+		var y=292+i*45
+		var bus=audio.BUSES[i]
+		var level=audio.volume(bus)
+		var selected=game.audio_row==i
+		var color=AMBER if selected else PAPER
+		if selected:
+			rect(232,y-26,496,37,WOOD)
+			diamond(252,y-8,6,AMBER)
+		text(bus,274,y,18,color)
+		for j in range(0,audio.MAX_VOLUME,10):
+			rect(389+j*1.5,y-19,12,20,color if j<level else Color("70444a"))
+		mid("%d%%"%level,667,y,18,color)
+	mid("W / S  Pilih suara      A / D  Atur volume",480,442,17,MUTED)
+	mid("Esc   Lanjutkan",480,500,19,MINT)
 
 func _draw():
 	if game==null:return
@@ -196,8 +271,8 @@ func _draw():
 		rect(0,0,960,608,Color("131b293a"))
 		panel(200,45,560,205)
 		stamp(480,79)
-		mid("AIA KA SAWAH",480,155,60,AMBER)
-		mid("Satu Ember Terakhir",480,197,23)
+		draw_string(PIXEL_FONT, Vector2(200, 155), "AIA KA SAWAH", HORIZONTAL_ALIGNMENT_CENTER, 560, 48, AMBER)
+		draw_string(PIXEL_FONT, Vector2(200, 197), "Satu Ember Terakhir", HORIZONTAL_ALIGNMENT_CENTER, 560, 24, PAPER)
 		panel(307,465,346,68)
 		mid("ENTER     Mulai perjalanan",480,508,19,AMBER)
 		mid("WASD  Jalan    •    E  Interaksi    •    M  Jejak",480,568,16,INK)
@@ -216,8 +291,8 @@ func _draw():
 		panel(16,16,362,73)
 		text("BAB %d    /    %s"%[task[1]+1,q.CHAPTERS[task[1]]],37,44,14,AMBER)
 		text(task[2],37,70,17)
-		panel(723,16,221,48)
-		text("Q  Catatan     Tab  Tas",744,47,16)
+		panel(609,16,335,48)
+		text("Q  Catatan    Tab  Tas    Esc  Suara",630,47,16)
 		var k=game.nearby()
 		var help="M  Jejak tujuan   •   Shift  Lari"
 		if q.carrying():help="A   Bawa ke kiri" if not q.done("simpang") else "D   Kembali ke kanan"
@@ -231,18 +306,7 @@ func _draw():
 		mid(help,480,571,16,MINT if game.tip_time>0 and k=="" else PAPER)
 		return
 	if not q.talk.is_empty():
-		var t=q.talk[0]
-		if screen(game.player.position).y>394:draw_set_transform(Vector2(0,-384))
-		panel(44,408,872,180)
-		rect(69,435,126,126,Color("ca803c"))
-		rect(72,438,120,120,Color("f4d290"))
-		pic("portraits/"+t[0]+"/"+t[2],84,450,96)
-		text("Pak Jamil" if t[0]=="Jamil" else t[0],218,455,20,AMBER)
-		para(t[1].left(int(game.reveal)),218,483,650,19)
-		if q.reward!="" and q.talk.size()==1:
-			pic("items/"+q.reward,219,537,28)
-			text("+ "+q.ITEMS[q.reward][0],255,558,15,MINT)
-		text("Spasi    Lanjut" if game.reveal>=t[1].length() else "Spasi    Tampilkan",728,560,15,MUTED)
+		dialogue(q.talk[0])
 		return
 	rect(0,0,960,608,Color("1613209e"))
 	match mode:
@@ -258,13 +322,7 @@ func _draw():
 			text("[1]   Ceritakan tiga keluarga yang menunggu bibit.",249,434,18)
 			text("[2]   Akui kalau kau ingin Uni batal berangkat.",249,482,18)
 			text("Tekan 1 atau 2",249,528,15,MUTED)
-		"pause":
-			panel(224,152,512,304)
-			mid("Istirahat sebentar",480,221,26,AMBER)
-			mid("WASD  Jalan     Shift  Lari     E  Periksa",480,273)
-			mid("M  Jejak     Q  Catatan     Tab  Tas",480,309)
-			mid("V  Suara: "+("mati" if game.quiet else "aktif"),480,345)
-			mid("Esc   Lanjutkan",480,402,18,MINT)
+		"pause":pause_menu()
 		"end":
 			panel(113,114,734,380)
 			stamp(480,160)
