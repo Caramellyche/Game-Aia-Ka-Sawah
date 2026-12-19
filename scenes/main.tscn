@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://155xx7s6y6ta"]
+
+[ext_resource type="Texture2D" uid="uid://cm4r8vlhin7vo" path="res://assets/actors/adik/tas.png" id="1_o5qli"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sgp6g"]
+load_path = "res://.godot/imported/idle.png-e07b6ad4f19fcb38c09a2aa7105cc8b2.ctex"
+
+[node name="AiaKaSawah" type="Node2D" unique_id=132485066]
+texture_filter = 1
+
+[node name="Dunia" type="Node2D" parent="." unique_id=1505747946]
+y_sort_enabled = true
+
+[node name="Adik" type="Sprite2D" parent="Dunia" unique_id=669100368]
+position = Vector2(450, 304)
+scale = Vector2(1, 1.026)
+texture = SubResource("CompressedTexture2D_sgp6g")
+hframes = 4
+vframes = 4
+
+[node name="tas" type="Sprite2D" parent="Dunia" unique_id=1584318757]
+position = Vector2(530, 304)
+texture = ExtResource("1_o5qli")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1951616884]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1393112638]
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 70.0
+offset_bottom = 53.0
