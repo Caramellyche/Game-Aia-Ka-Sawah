@@ -1,0 +1,1093 @@
+AIA KA SAWAH
+Saember Aia nan Tarakhia
+    Indonesia: Seember Air Terakhir
+Naskah dialog lengkap  •  Nagari V6 (Bahaso Minang + Indonesia)
+
+FORMAT BILINGUAL
+Dialog Minang adalah teks utama untuk voice acting.
+Baris “Indonesia:” merupakan terjemahan makna dialog V6, bukan teks yang perlu dibacakan.
+Sebutan Uni, Mak, dan sapaan Ni dipertahankan sebagai identitas tokoh.
+Semua dialog asli V6, ekspresi dan petunjuk adegan tetap sama; urutan ID 1–250 juga tetap sama.
+
+TOKOH
+Adik       Tokoh yang dimainkan. Besok kakaknya berangkat ke Padang.
+Uni        Kakak Adik. Ia akan bekerja di kedai Amak Eni.
+Mak        Ibu mereka. Ia ikut memperbaiki saluran air di hulu.
+Pak Jamil  Warga nagari yang merawat bibit milik tiga keluarga.
+
+CATATAN LOKALISASI
+Dialog dan teks yang dibaca pemain menggunakan ragam percakapan
+Minangkabau sekitar Padang. V6 menghaluskan respons antartokoh,
+humor, jeda emosi, dan kesinambungan cerita untuk pengisian suara.
+Nama tokoh, ekspresi, dan petunjuk teknis tetap dipertahankan.
+Istilah: aia = air; banda = saluran/parit; baniah = benih;
+batuang = bambu; gayuang = gayung; pamatang = pematang.
+
+CARA MEMBACA
+Adegan 01–24 mengikuti urutan tujuan utama. Keterangan dalam kurung
+siku menandai tindakan atau kondisi adegan. Kurung biasa setelah
+nama tokoh menunjukkan ekspresi wajahnya.
+Misi sampingan disisipkan di salah satu waktu yang memungkinkan.
+Di adegan 14, pilih satu jawaban lalu lanjut ke “Pagang sabalah siko”.
+Di akhir Bab 5, baca epilog yang sesuai dengan keputusan menulis surat.
+Percakapan tambahan saat menjelajah ada di lampiran.
+
+====================================================================
+BAB 1  |  BISUAK UNI BARANGKEK
+    Indonesia: BAB 1  |  BESOK UNI BERANGKAT
+====================================================================
+
+PEMBUKA  |  Lipaikan katigo
+    Indonesia: PEMBUKA  |  Lipatan ketiga
+[Rumah gadang, pagi. Adik masih memegang sehelai baju Uni.]
+
+Uni: (senang) Diak, lah tigo kali baju tu dilipaik. Alun salasai juo?
+    Indonesia: Dik, baju itu sudah tiga kali dilipat. Belum selesai juga?
+
+Adik: Nan sabalah siko masih kusuik, Ni.
+    Indonesia: Bagian sebelah sini masih kusut, Uni.
+
+Uni: Itu kan bakeh lipaikannyo.
+    Indonesia: Itu kan bekas lipatannya.
+
+Adik: O… iyo.
+    Indonesia: Oh… iya.
+
+Uni: Kalau memang nio ikuik Uni ka Padang, masuaklah ka dalam tas. Baju-baju Uni bia tingga di rumah.
+    Indonesia: Kalau memang mau ikut Uni ke Padang, masuk saja ke dalam tas. Baju-baju Uni biar tinggal di rumah.
+
+Adik: (senang) Gese saketek, Ni. Lai bisa masuak mah.
+    Indonesia: Geser sedikit, Ni. Masih bisa masuk, kok.
+
+Mak: (serius) Lah bangun baduo? Mak ka ulu dulu, yo. Malam tadi tabiang di ateh tu longsor.
+    Indonesia: Kalian sudah bangun? Mak ke hulu dulu, ya. Tadi malam tebing di atas sana longsor.
+
+Uni: (cemas) Mak, ado rumah urang nan kanai?
+    Indonesia: Mak, ada rumah warga yang terkena longsor?
+
+Mak: Untuanglah sadonyo salamaik. Tapi tanah longsor tu manimbun banda sawah. Sajak malam tadi aia indak malir lai.
+    Indonesia: Untunglah semuanya selamat. Tetapi tanah longsor itu menimbun saluran sawah. Sejak tadi malam air tidak mengalir lagi.
+
+Mak: Caliak dulu bibit padi kito, yo. Beko susua Mak lewat kampuang. Jan dakek-dakek tabiang.
+    Indonesia: Tolong lihat dulu bibit padi kita, ya. Nanti susul Mak lewat kampung. Jangan dekat-dekat tebing.
+
+Uni: Iyo, Mak. Diak, masuakkanlah baju nan dipagang tu ka tas.
+    Indonesia: Iya, Mak. Dik, masukkan baju yang kau pegang itu ke tas.
+
+01. Tiket bus pukua anam
+    Indonesia: 01. Tiket bus pukul enam
+[Adik memasukkan baju ke tas. Ia melihat tiket Uni.]
+
+Adik: Ni, tiket ko untuak bisuak pagi?
+    Indonesia: Ni, tiket ini untuk besok pagi?
+
+Uni: Iyo, pukua anam. Hari partamo karajo di kadai Amak Eni, Uni indak buliah talambek. Beko Uni kanai berang.
+    Indonesia: Iya, pukul enam. Hari pertama kerja di kedai Amak Eni, Uni tidak boleh terlambat. Nanti Uni dimarahi.
+
+Adik: Kalau Uni mulai karajo luso sajo, buliah?
+    Indonesia: Kalau Uni mulai kerja lusa saja, boleh?
+
+Uni: (senang) Aduah, baru nio marantau lah diaja bolos.
+    Indonesia: Aduh, baru mau merantau sudah diajari bolos.
+
+Adik: (sedih) Biasanyo kalau Mak ka sawah, ado Uni nan manamani adiak di rumah. Bisuak lah indak ado, yo.
+    Indonesia: Biasanya kalau Mak ke sawah, ada Uni yang menemani aku di rumah. Besok sudah tidak ada, ya.
+
+Uni: Siko tangan kau, Diak. Masih ingek galang nan kito buek waktu manunggu ujan taduah?
+    Indonesia: Sini tanganmu, Dik. Masih ingat gelang yang kita buat waktu menunggu hujan reda?
+
+Adik: Ingek. Tapi nan ciek lai lah patah.
+    Indonesia: Ingat. Tapi yang satu lagi sudah patah.
+
+Uni: Lah Uni sambuang baliak. Pakailah nan iko. Bisuak pas bus lewat, lambai-lambaikan tangan nan pakai galang ko, yo.
+    Indonesia: Sudah Uni sambung kembali. Pakailah yang ini. Besok saat bus lewat, lambaikan tangan yang memakai gelang ini, ya.
+
+Adik: Lai nampak dek Uni dari dalam bus?
+    Indonesia: Uni bisa melihatnya dari dalam bus?
+
+Uni: (senang) Nampak, asal indak masih lalok. Nah, baoklah ember ketek nan di tanggo tu.
+    Indonesia: Bisa, asal kau tidak masih tertidur. Nah, bawa ember kecil yang ada di tangga itu.
+
+MISI SAMPINGAN 1  |  Foto kaluarga
+    Indonesia: MISI SAMPINGAN 1  |  Foto keluarga
+[Jika Adik melihat foto di rumah selagi Uni masih ada.]
+
+Adik: (bingung) Ni, manga barisan padi adiak di foto ko condong ka kiri sadonyo?
+    Indonesia: Ni, kenapa semua barisan padi yang kutanam di foto ini condong ke kiri?
+
+Uni: (senang) Iyo lah. Asyik mancaliak punyo Uni di sabalah kiri, sih.
+    Indonesia: Ya iyalah. Kamu asyik melihat punya Uni di sebelah kiri, sih.
+
+[Jika Adik baru melihat foto setelah Uni berangkat, baca baris ini saja.]
+
+Adik: Dulu awak balomba mananam padi jo Uni. Barih awak malah condong ka arah Uni.
+    Indonesia: Dulu aku berlomba menanam padi dengan Uni. Barisanku malah condong ke arah Uni.
+
+02. Bunyi nan hilang
+    Indonesia: 02. Suara yang hilang
+[Adik dan Uni turun dari rumah membawa ember kecil.]
+
+Uni: Kito lewat celah paga di sabalah kiri. Bibit Mak ado di ujuang jalan turun.
+    Indonesia: Kita lewat celah pagar di sebelah kiri. Bibit Mak ada di ujung jalan menurun.
+
+Adik: Ni… biasanyo dari siko lah tadanga bunyi aia.
+    Indonesia: Ni… biasanya dari sini sudah terdengar suara air.
+
+Uni: (cemas) Iyo, Diak. Kini sunyi bana.
+    Indonesia: Iya, Dik. Sekarang sunyi sekali.
+
+====================================================================
+BAB 2  |  DUO PETAK NAN KARIANG
+    Indonesia: BAB 2  |  DUA PETAK YANG KERING
+====================================================================
+
+03. Kaleng biskuit sirah
+    Indonesia: 03. Kaleng biskuit merah
+[Di petak keluarga. Adik selesai menelusuri denah parit Mak.]
+
+Adik: Banda keteknyo basambuang sampai ka ateh, Ni. Tapi aia indak ado satitiak pun.
+    Indonesia: Saluran kecilnya menyambung sampai ke atas, Ni. Tetapi tidak ada air setetes pun.
+
+Uni: (cemas) Cubo korek saketek tanahnyo jo jari. Di bawahnyo lai masih basah?
+    Indonesia: Coba korek sedikit tanahnya dengan jari. Di bawahnya masih basah?
+
+Adik: Masih saketek. Tapi tanah di pinggia lah pacah-pacah.
+    Indonesia: Masih sedikit. Tetapi tanah di pinggir sudah pecah-pecah.
+
+Uni: Padahal nan di pinggia tu baru Mak samai baliak patang. Sampai malam. Baniahnyo habih dipatuak buruang.
+    Indonesia: Padahal yang di pinggir itu baru Mak semai ulang kemarin. Sampai malam. Benihnya habis dipatuk burung.
+
+Adik: (bingung) Kalau bibit iko sampai rusak, bisa kito samai baliak, kan?
+    Indonesia: Kalau bibit ini sampai rusak, kita bisa menyemai lagi, kan?
+
+Uni: (cemas) Pakai baniah nan mano, Diak? Isi kaleng baniah lah Mak pakai sadonyo patang.
+    Indonesia: Pakai benih yang mana, Dik? Isi kaleng benih sudah Mak pakai semuanya kemarin.
+
+Adik: Kaleng biskuit sirah nan di bawah kasua tu?
+    Indonesia: Kaleng biskuit merah yang ada di bawah kasur itu?
+
+Uni: Iyo. Untuak musim ko, bibit nan di hadapan kito ko lah nan tingga.
+    Indonesia: Iya. Untuk musim ini, tinggal bibit yang ada di hadapan kita.
+
+Adik: Tapi di petak bawah masih banyak bibit, Ni. Kok buliah kito mintak saketek?
+    Indonesia: Tapi di petak bawah masih banyak bibit, Ni. Mungkin kita boleh minta sedikit?
+
+04. Tigo namo di ujuang nampan
+    Indonesia: 04. Tiga nama di ujung nampan
+[Di persemaian bersama, Adik membungkuk untuk membaca papan nama.]
+
+Adik: O, iko nampan bibit nan dulu kito angkek dari rumah Pak Jamil.
+    Indonesia: Oh, ini nampan bibit yang dulu kita angkat dari rumah Pak Jamil.
+
+Uni: Cubo baco namo di ujuang nampan tu, Diak.
+    Indonesia: Coba baca nama di ujung nampan itu, Dik.
+
+Adik: Nur… Jamil… Sari. Adiak sangko punyo Pak Jamil sadonyo.
+    Indonesia: Nur… Jamil… Sari. Kukira semuanya milik Pak Jamil.
+
+Uni: Pak Jamil nan marawaik, tapi bibitnyo punyo tigo kaluarga.
+    Indonesia: Pak Jamil yang merawatnya, tetapi bibit itu milik tiga keluarga.
+
+Adik: (bingung) Manga bibitnyo indak ditaruah di rumah masing-masing sajo, Ni?
+    Indonesia: Kenapa bibitnya tidak ditaruh di rumah masing-masing saja, Ni?
+
+Uni: Dulu aia di siko paling lancar. Sakali banda dibukak, sadonyo dapek bagian.
+    Indonesia: Dulu di sini aliran airnya paling lancar. Sekali saluran dibuka, semuanya mendapat bagian.
+
+Adik: Ni, caliak tu. Bibit di barih nan dakek kito lah mulai rabah.
+    Indonesia: Ni, lihat itu. Bibit di barisan yang dekat kita sudah mulai rebah.
+
+Uni: (cemas) Ayolah ka rumah Pak Jamil. Kito tanyo apakah masih ado baniah simpanannyo.
+    Indonesia: Ayo ke rumah Pak Jamil. Kita tanya apakah beliau masih punya benih simpanan.
+
+MISI SAMPINGAN 2  |  Baka di jalan
+    Indonesia: MISI SAMPINGAN 2  |  Bekal di perjalanan
+[Adik memetik mangga. Jika diambil, ada percakapan tambahan di adegan 18.]
+
+Adik: Harum bana mangga ko. Eloklah dibao Uni untuak baka di jalan.
+    Indonesia: Harum sekali mangga ini. Bagus untuk dibawa Uni sebagai bekal di jalan.
+
+05. Baniah simpanan Pak Jamil
+    Indonesia: 05. Benih simpanan Pak Jamil
+[Di dekat rumah beratap merah, Adik dan Uni menghampiri Pak Jamil.]
+
+Pak Jamil: (senang) Nah, lah datang calon urang rantau! Lah salasai baberes?
+    Indonesia: Nah, sudah datang calon perantau! Sudah selesai berkemas?
+
+Uni: Tingga saketek lai, Pak. Kami baru dari petak bawah. Satitiak aia pun indak ado nan masuak.
+    Indonesia: Tinggal sedikit lagi, Pak. Kami baru dari petak bawah. Tidak ada air setetes pun yang masuk.
+
+Pak Jamil: (berpikir) Iyo, Nak. Malam tadi masih sempat Bapak siram saketek. Pas subuah, banda lah kariang.
+    Indonesia: Iya, Nak. Tadi malam Bapak masih sempat menyiram sedikit. Saat subuh, saluran sudah kering.
+
+Adik: Pak, kalau bibit Mak mati, buliah kami mintak baniah saketek?
+    Indonesia: Pak, kalau bibit Mak mati, boleh kami meminta sedikit benih?
+
+Pak Jamil: Duduaklah siko sabanta, Nak. Tadi nampak nampan nan ado namo Bapak?
+    Indonesia: Duduklah di sini sebentar, Nak. Tadi kalian melihat nampan yang ada nama Bapak?
+
+Adik: Nampak, Pak. Nan di tangah tu.
+    Indonesia: Lihat, Pak. Yang di tengah itu.
+
+Pak Jamil: Nan di tangah tu lah sadonyo bagian Bapak musim ko. Nur jo Sari samo juo. Kami patungan mambali baniah.
+    Indonesia: Yang di tengah itu seluruh bagian Bapak untuk musim ini. Nur dan Sari juga begitu. Kami patungan membeli benih.
+
+Pak Jamil: Kalau bibit di katigo nampan tu layua, kami harus mancari baniah dari awal baliak. Entah bilo bisa mulai mananam.
+    Indonesia: Kalau bibit di ketiga nampan itu layu, kami harus mencari benih dari awal lagi. Entah kapan bisa mulai menanam.
+
+Uni: (cemas) Maaf, Pak. Kami sangko masih ado baniah cadangan.
+    Indonesia: Maaf, Pak. Kami kira masih ada benih cadangan.
+
+Pak Jamil: Indak ba'a do, Nak. Masih ado bak aia ketek dakek pintu aia untuak manyiram bibit. Tadi Mak kalian ka mancaliak isinyo.
+    Indonesia: Tidak apa-apa, Nak. Masih ada bak air kecil di dekat pintu air untuk menyiram bibit. Tadi Mak kalian mau memeriksa isinya.
+
+Adik: Kalau baitu, kini kito susua Mak, Ni.
+    Indonesia: Kalau begitu, sekarang kita susul Mak, Ni.
+
+Pak Jamil: Eh, baok sekop Bapak sakalian, yo. Titian ka ulu rusak. Ado tali di sampiang jamuran, bisa dipakai maikek batuang pangganti.
+    Indonesia: Eh, sekalian bawa sekop Bapak, ya. Titian ke hulu rusak. Ada tali di samping jemuran yang bisa dipakai untuk mengikat bambu pengganti.
+
+Pak Jamil: Bapak susua lewat jalan salatan jo urang kampuang nan lain. Kami ka mamasang jambatan di situ.
+    Indonesia: Bapak menyusul lewat jalan selatan bersama warga lain. Kami akan memasang jembatan di sana.
+
+====================================================================
+BAB 3  |  AIA NAN TINGGA
+    Indonesia: BAB 3  |  AIR YANG TERSISA
+====================================================================
+
+06. Sekop batangkai pendek
+    Indonesia: 06. Sekop bergagang pendek
+[Di samping jemuran, Adik mengambil tali dan sekop.]
+
+Adik: Tali lah dapek. Sekop lah ado. Tapi manga pendek bana tangkainyo, Ni?
+    Indonesia: Tali sudah dapat. Sekop sudah ada. Tapi kenapa gagangnya pendek sekali, Ni?
+
+Uni: (senang) Caliak dulu tulisan di tangkainyo tu.
+    Indonesia: Lihat dulu tulisan di gagangnya itu.
+
+Adik: (kaget) Eh! Ado namo adiak!
+    Indonesia: Eh! Ada namaku!
+
+Uni: Dulu diak basikareh nio ikuik gotong royong. Pak Jamil sampai mamendekkan tangkai sekop tu khusus untuak adiak.
+    Indonesia: Dulu kamu bersikeras mau ikut gotong royong. Pak Jamil sampai memendekkan gagang sekop itu khusus untukmu.
+
+Adik: Tapi kini malah kapendekan, Ni.
+    Indonesia: Tapi sekarang malah kependekan, Ni.
+
+Uni: Lah gadang rupanyo adiak. Lah lamo bana indak ikuik gotong royong, yo?
+    Indonesia: Rupanya kamu sudah besar. Sudah lama sekali tidak ikut gotong royong, ya?
+
+07. Tigo batang batuang
+    Indonesia: 07. Tiga batang bambu
+[Adik dan Uni menyusuri rumpun bambu di utara nagari.]
+
+[Batang pertama.]
+
+Adik: Lah dapek sabatang. Nan masih tagak di sampiangnyo gadang juo, Ni.
+    Indonesia: Sudah dapat sebatang. Yang masih berdiri di sampingnya besar juga, Ni.
+
+Uni: Jan ditabang. Ambiak nan lah rabah sajo. Aka batuang tu nan manahan tanah di pinggia banda supayo indak longsor.
+    Indonesia: Jangan ditebang. Ambil yang sudah roboh saja. Akar bambu itu menahan tanah di tepi saluran supaya tidak longsor.
+
+[Batang kedua.]
+
+Adik: Lah duo, Ni. Eh, ringan bana nan iko.
+    Indonesia: Sudah dua, Ni. Eh, yang ini ringan sekali.
+
+Uni: (senang) Tantu ringan. Ujuang nan ciek lai Uni nan angkek.
+    Indonesia: Tentu ringan. Ujung yang satu lagi Uni yang angkat.
+
+[Batang ketiga.]
+
+Adik: (senang) Tigo! Pas untuak manutuik bagian titian nan hilang.
+    Indonesia: Tiga! Pas untuk menutup bagian titian yang hilang.
+
+MISI SAMPINGAN 3  |  Belang pulang
+[Adik menemukan kucing yang hilang.]
+
+Adik: (senang) Belang! Kironyo di siko basuruak. Ayolah pulang. Pak Jamil pasti mancari.
+    Indonesia: Belang! Rupanya kamu bersembunyi di sini. Ayo pulang. Pak Jamil pasti mencarimu.
+
+[Saat Adik mengantar Belang ke Pak Jamil. Setelah Uni pergi, Pak Jamil ada di hulu.]
+
+Pak Jamil: (senang) Aduah, Belang. Baru sahari hilang, mancik lah barani masuak dapua!
+    Indonesia: Aduh, Belang. Baru sehari menghilang, tikus sudah berani masuk dapur!
+
+08. Titian batuang
+    Indonesia: 08. Titian bambu
+[Adik mengikat tiga batang bambu dengan tali. Simpul terakhir sudah terpasang.]
+
+Uni: Cubo pijak ujuangnyo palan-palan, Diak. Masih bagoyang?
+    Indonesia: Coba injak ujungnya pelan-pelan, Dik. Masih bergoyang?
+
+Adik: Lah kokoh, Ni. Siko sekopnyo, adiak nan di muko.
+    Indonesia: Sudah kokoh, Ni. Sini sekopnya, biar aku di depan.
+
+Uni: (cemas) Diak, tunggu dulu! Masih ingek pasan Mak tadi?
+    Indonesia: Dik, tunggu dulu! Masih ingat pesan Mak tadi?
+
+Adik: Iyo, jan dakek-dakek tabiang. Kito caliak dari ujuang banda sajo.
+    Indonesia: Iya, jangan dekat-dekat tebing. Kita lihat dari ujung saluran saja.
+
+09. Batang kayu di tangah banda
+    Indonesia: 09. Pohon di tengah parit
+[Mereka menengok longsoran dari ujung saluran yang aman.]
+
+Adik: (kaget) Ni, caliak tu! Batang kayu nan patang di ateh, kini ado di tangah banda!
+    Indonesia: Ni, lihat itu! Batang pohon yang kemarin di atas, sekarang ada di tengah saluran!
+
+Uni: Bukan batang kayu sajo, Diak. Sampai ka balokan tu sadonyo tatuik tanah.
+    Indonesia: Bukan batang pohon saja, Dik. Sampai ke belokan itu semuanya tertutup tanah.
+
+Adik: Kalau batang kayunyo kito angkek, bisa aia lewat?
+    Indonesia: Kalau batang pohonnya kita angkat, air bisa lewat?
+
+Uni: (cemas) Jan dulu. Caliak retakan tanah di ateh tu. Tanahnyo masih turun saketek-saketek.
+    Indonesia: Jangan dulu. Lihat retakan tanah di atas itu. Tanahnya masih turun sedikit demi sedikit.
+
+Mak: (serius) Diak! Uni! Jan ka sinan. Ka siko sajo, lewat jalan di sampiang rumpun batuang!
+    Indonesia: Dik! Uni! Jangan ke sana. Ke sini saja, lewat jalan di samping rumpun bambu!
+
+10. Anam gayuang
+    Indonesia: 10. Enam gayung
+[Di hulu. Adik menyerahkan sekop kepada Mak.]
+
+Mak: (senang) Nah, lah sampai sekopnyo. Tarimo kasih, Nak.
+    Indonesia: Nah, sekopnya sudah sampai. Terima kasih, Nak.
+
+Uni: Mak, bilo kiro-kiro aia bisa malir ka sawah lai?
+    Indonesia: Mak, kira-kira kapan air bisa mengalir ke sawah lagi?
+
+Mak: Paliang capek bisuak pagi, Nak. Kami sadang manggali banda baru, mamuta lewat tanah nan aman. Beko pinggianyo ditanami rumpuik supayo tanahnyo indak hanyuik.
+    Indonesia: Paling cepat besok pagi, Nak. Kami sedang menggali saluran baru yang memutar lewat tanah yang aman. Nanti pinggirannya ditanami rumput supaya tanah tidak hanyut.
+
+Adik: Mak, Pak Jamil tadi mangecek ado bak ketek dakek pintu aia. Masih ado aianyo?
+    Indonesia: Mak, Pak Jamil tadi bilang ada bak kecil dekat pintu air. Masih ada airnya?
+
+Mak: Lah Mak takar tadi. Tingga anam gayuang, pas untuak saember nan kalian baok tu.
+    Indonesia: Tadi sudah Mak takar. Tinggal enam gayung, pas untuk satu ember yang kalian bawa itu.
+
+Uni: Kalau baitu, Uni siram bibit kito dulu, Mak. Lah sore, daunnyo lah mulai mangguluang.
+    Indonesia: Kalau begitu, Uni siram bibit kita dulu, Mak. Sudah sore, daunnya sudah mulai menggulung.
+
+Adik: (bingung) Tunggu dulu, Ni. Nan di petak bawah tu baa? Dapek bara?
+    Indonesia: Tunggu dulu, Ni. Bagaimana dengan yang di petak bawah? Dapat berapa?
+
+Mak: (cemas) Untuak manyiram sampai ka aka, ciek petak paralu anam gayuang. Punyo kito jo punyo urang di bawah, samo sajo.
+    Indonesia: Untuk menyiram sampai ke akar, satu petak perlu enam gayung. Punya kita dan punya warga di bawah sama saja.
+
+Adik: Kalau kito bagi tigo gayuang ciek petak, bisa indak, Mak?
+    Indonesia: Kalau kita bagi tiga gayung untuk setiap petak, bisa tidak, Mak?
+
+Mak: Tadi lah Mak cubo di suduik tu. Caliaklah, atehnyo basah, tapi tanah di bawah masih kariang. Cubo pagang.
+    Indonesia: Tadi sudah Mak coba di sudut itu. Lihatlah, bagian atasnya basah, tetapi tanah di bawah masih kering. Coba pegang.
+
+Adik: (sedih) Iyo, Mak. Tanahnyo sampai barurai.
+    Indonesia: Iya, Mak. Tanahnya sampai terurai.
+
+Uni: Kalau maambiak aia dari sumua kampuang, Mak?
+    Indonesia: Kalau mengambil air dari sumur kampung, Mak?
+
+Mak: Aia nan tingga di sumua lah dibagi untuak minum jo mamasak. Sampai bisuak, aia di bak tu sajo nan bisa dipakai untuak bibit.
+    Indonesia: Air yang tersisa di sumur sudah dibagi untuk minum dan memasak. Sampai besok, hanya air di bak itu yang bisa dipakai untuk bibit.
+
+Mak: Mak alun caliak petak bawah. Kalian baduo nan lah caliak kaduonyo. Rundiangkan elok-elok, yo. Mak picayo ka putusan kalian.
+    Indonesia: Mak belum melihat petak bawah. Kalian berdua sudah melihat keduanya. Rundingkan baik-baik, ya. Mak percaya pada keputusan kalian.
+
+Uni: (cemas) Mak masih ingek, kan, baniah di kaleng sirah tu lah habih?
+    Indonesia: Mak masih ingat, kan, benih di kaleng merah itu sudah habis?
+
+Mak: (serius) Ingek bana, Nak. Mak surang nan manyamai baniah tarakhia tu.
+    Indonesia: Ingat sekali, Nak. Mak sendiri yang menyemai benih terakhir itu.
+
+Mak: Jambatan di salatan lah siap. Pulanglah lewat sinan. Mak lanjut bakarajo dulu, yo.
+    Indonesia: Jembatan di selatan sudah siap. Pulanglah lewat sana. Mak lanjut bekerja dulu, ya.
+
+====================================================================
+BAB 4  |  DI SIMPANG JALAN
+    Indonesia: BAB 4  |  DI PERSIMPANGAN
+====================================================================
+
+11. Jalan ka bak aia
+    Indonesia: 11. Jalan menuju bak
+[Selepas jembatan selatan, Uni berhenti di dekat papan penunjuk.]
+
+Uni: Uni ka bak dulu, yo. Bia Uni nan maambiak aianyo.
+    Indonesia: Uni ke bak dulu, ya. Biar Uni yang mengambil airnya.
+
+Adik: Tapi di balokan ado rantiang gadang, Ni. Tanah di sampiangnyo baluluak, hati-hati.
+    Indonesia: Tapi di belokan ada ranting besar, Ni. Tanah di sampingnya berlumpur, hati-hati.
+
+Uni: Bisa tolong pindahkan rantiang tu? Kalau baok ember lewat jalan mamuta, bisa tumpah separo.
+    Indonesia: Bisa tolong pindahkan ranting itu? Kalau membawa ember lewat jalan memutar, airnya bisa tumpah separuh.
+
+12. Rantiang di balokan
+    Indonesia: 12. Ranting di tikungan
+[Uni menuju bak. Adik mengangkat ranting yang menghalangi jalan.]
+
+Adik: Lah bisa lewat kini, Ni! Kayu nan luruih ko awak simpan untuak paga.
+    Indonesia: Sudah bisa lewat sekarang, Ni! Kayu yang lurus ini kusimpan untuk pagar.
+
+MISI SAMPINGAN 4  |  Paga di timua rumah
+    Indonesia: MISI SAMPINGAN 4  |  Pagar di timur rumah
+[Saat membawa kayu dari tikungan, Adik bisa memakainya untuk menyangga pagar.]
+
+Adik: (senang) Nah, pas bana kayunyo. Paga ko lah kokoh baliak.
+    Indonesia: Nah, kayunya pas sekali. Pagar ini sudah kokoh kembali.
+
+13. Dasar bak
+[Di pintu air, Adik dan Uni memindahkan sisa air ke ember.]
+
+Adik: Ciek… duo… tigo… ampek… limo…
+    Indonesia: Satu… dua… tiga… empat… lima…
+
+Uni: Cubo miriangkan baknyo saketek. Nah, gayuang kaanam.
+    Indonesia: Coba miringkan baknya sedikit. Nah, gayung keenam.
+
+Adik: (sedih) Lah habih, Ni. Sampai nampak dasar baknyo.
+    Indonesia: Sudah habis, Ni. Sampai terlihat dasar baknya.
+
+Uni: Bia Uni baok aia ko ka petak Mak. Tolong cari daun nan leba untuak malinduangi bibit di bawah tu, yo.
+    Indonesia: Biar Uni bawa air ini ke petak Mak. Tolong cari daun yang lebar untuk melindungi bibit di bawah itu, ya.
+
+Adik: Tapi, Ni… aia ko…
+    Indonesia: Tapi, Ni… air ini…
+
+Uni: (cemas) Ayolah, Diak. Hari lah sore.
+    Indonesia: Ayolah, Dik. Hari sudah sore.
+
+14. Di simpang jalan
+    Indonesia: 14. Di persimpangan
+[Uni membawa ember melewati persemaian bersama. Adik memanggilnya.]
+
+Adik: Ni! Tunggu dulu, Ni.
+    Indonesia: Ni! Tunggu dulu, Ni.
+
+Uni: Manga, Diak? Pagangan embernyo lapeh?
+    Indonesia: Kenapa, Dik? Pegangan embernya lepas?
+
+Adik: Tadi kito lewat nampan bibit Pak Jamil.
+    Indonesia: Tadi kita melewati nampan bibit Pak Jamil.
+
+Uni: (cemas) Iyo, Uni caliak.
+    Indonesia: Iya, Uni lihat.
+
+Adik: Tapi manga kito tetap taruih ka petak Mak?
+    Indonesia: Tapi kenapa kita tetap melanjutkan perjalanan ke petak Mak?
+
+Uni: Bisuak Uni lah barangkek, Diak. Kalau bibit Mak mati, tingga adiak jo Mak nan harus mancari baniah panggantinyo.
+    Indonesia: Besok Uni sudah berangkat, Dik. Kalau bibit Mak mati, tinggal kamu dan Mak yang harus mencari benih penggantinya.
+
+Uni: (sedih) Uni alun tarimo gaji partamo. Kalau Mak paralu pitih untuak mambali baniah, apo nan bisa dikirim Uni?
+    Indonesia: Uni belum menerima gaji pertama. Kalau Mak perlu uang untuk membeli benih, apa yang bisa Uni kirim?
+
+PILIAHAN ADIAK
+    Indonesia: PILIHAN ADIK
+    Nan mano nan nio adiak katokan ka Uni?
+    Indonesia: Mana yang ingin Adik katakan kepada Uni?
+    [1]   Caritokan soal tigo kaluarga nan manunggu aia.
+    Indonesia: [1]   Ceritakan tentang tiga keluarga yang menunggu air.
+    [2]   Jujur sajo kalau adiak sabananyo indak nio Uni pai.
+    Indonesia: [2]   Jujur saja kalau sebenarnya Adik tidak ingin Uni pergi.
+
+JAWABAN 1  |  Tigo kaluarga
+    Indonesia: JAWABAN 1  |  Tiga keluarga
+
+Adik: Ni, tigo namo ado di nampan tu. Tadi adiak pai mintak baniah saketek ka Pak Jamil.
+    Indonesia: Ni, ada tiga nama di nampan itu. Tadi aku pergi meminta sedikit benih kepada Pak Jamil.
+
+Uni: Iyo, Uni danga, Diak.
+    Indonesia: Iya, Uni dengar, Dik.
+
+Adik: Malah adiak disuruah duduak dulu. Pak Jamil sampai segan mangecek kalau baniah baliau pun lah habih.
+    Indonesia: Malah aku disuruh duduk dulu. Pak Jamil sampai segan mengatakan bahwa benih beliau pun sudah habis.
+
+Uni: (cemas) Tapi kalau beko Mak nan harus mintak baniah, ka sia lai kito mintak, Diak?
+    Indonesia: Tapi kalau nanti Mak yang harus meminta benih, kepada siapa lagi kita bisa meminta, Dik?
+
+Adik: Adiak indak tau, Ni. Adiak takuik juo, samo jo Uni.
+    Indonesia: Aku tidak tahu, Ni. Aku juga takut, sama seperti Uni.
+
+[Lanjut ke “Pagang sabalah siko”.]
+
+JAWABAN 2  |  Bus bisuak pagi
+    Indonesia: JAWABAN 2  |  Bus besok pagi
+
+Adik: (sedih) Ni… sabananyo tadi adiak sanang waktu Mak mangecek aia baru malir bisuak.
+    Indonesia: Ni… sebenarnya tadi aku senang saat Mak bilang air baru mengalir besok.
+
+Uni: (cemas) Manga bisa sanang?
+    Indonesia: Kok bisa senang?
+
+Adik: Adiak sangko kalau sawah kito masih kariang, Uni mungkin indak jadi pai.
+    Indonesia: Kukira kalau sawah kita masih kering, Uni mungkin tidak jadi pergi.
+
+Uni: Diak…
+    Indonesia: Dik…
+
+Adik: Tapi pas caliak tigo namo di nampan tadi, adiak jadi malu. Tigo kaluarga manunggu aia, adiak malah sibuk mamikiaan bus Uni.
+    Indonesia: Tapi saat melihat tiga nama di nampan tadi, aku jadi malu. Tiga keluarga menunggu air, aku malah sibuk memikirkan bus Uni.
+
+Uni: (sedih) Uni pun dari tadi mamikiaan bus tu. Barek bana raso hati Uni pai kalau di rumah masih bak iko.
+    Indonesia: Uni pun dari tadi memikirkan bus itu. Berat sekali rasanya Uni pergi kalau keadaan di rumah masih seperti ini.
+
+PAGANG SABALAH SIKO  |  Lanjutan kedua pilihan
+    Indonesia: PEGANG SEBELAH SINI  |  Lanjutan kedua pilihan
+
+Uni: (cemas) Kalau kito baliak ka petak bawah kini, baa jo bibit Mak, Diak?
+    Indonesia: Kalau sekarang kita kembali ke petak bawah, bagaimana dengan bibit Mak, Dik?
+
+Adik: Kito pasangkan daun untuak panaduah dulu. Adiak tau, itu alun tantu cukuik.
+    Indonesia: Kita pasang daun sebagai peneduh dulu. Aku tahu, itu belum tentu cukup.
+
+Adik: Tapi kalau bibit di tigo nampan tu sampai mati, Pak Jamil pun indak punyo bibit untuak ditanam lai, Ni.
+    Indonesia: Tapi kalau bibit di tiga nampan itu sampai mati, Pak Jamil pun tidak punya bibit untuk ditanam lagi, Ni.
+
+Adik: Bisuak adiak ka ikuik Mak manggali banda sampai aia masuak. Kalau bibit kito indak salamaik, adiak bantu Mak mancari baniah lai.
+    Indonesia: Besok aku akan ikut Mak menggali saluran sampai air masuk. Kalau bibit kita tidak selamat, aku bantu Mak mencari benih lagi.
+
+Uni: Tapi yakin bisa bangun sapagi itu?
+    Indonesia: Tapi yakin bisa bangun sepagi itu?
+
+Adik: Bangunkan adiak sabalun Uni barangkek, yo. Janji?
+    Indonesia: Bangunkan aku sebelum Uni berangkat, ya. Janji?
+
+Uni: Iyo, janji.
+    Indonesia: Iya, janji.
+
+Adik: Siko embernyo, Ni. Bia adiak nan baok ka petak bawah.
+    Indonesia: Sini embernya, Ni. Biar aku yang membawanya ke petak bawah.
+
+Uni: Nah, pagang di sabalah siko.
+    Indonesia: Nah, pegang bagian sebelah sini.
+
+Adik: Ni… manga tangan Uni indak dilapehkan?
+    Indonesia: Ni… kenapa tangan Uni tidak dilepaskan?
+
+Uni: (sedih) Barek, Diak, kalau dibaok surang.
+    Indonesia: Berat, Dik, kalau dibawa sendirian.
+
+15. Saember aia, duo pasang tangan
+    Indonesia: 15. Seember air, dua pasang tangan
+[Mereka kembali ke persemaian bersama. Nur mendapat satu gayung, Jamil tiga, Sari dua.]
+
+Adik: Barih tarakhia lah disiram. Aia di ember lah habih, Ni.
+    Indonesia: Barisan terakhir sudah disiram. Air di ember sudah habis, Ni.
+
+Uni: Cubo angkek ujuang nampan tu sabanta. Aianyo lah sampai ka bawah?
+    Indonesia: Coba angkat ujung nampan itu sebentar. Airnya sudah sampai ke bawah?
+
+Adik: (senang) Lah, Ni! Katigo-tigo nampan lah basah sampai ka aka!
+    Indonesia: Sudah, Ni! Ketiga nampan sudah basah sampai ke akar!
+
+Uni: Alhamdulillah. Kini kito pulang lewat petak Mak, yo.
+    Indonesia: Alhamdulillah. Sekarang kita pulang lewat petak Mak, ya.
+
+16. Daun pisang
+[Dalam perjalanan pulang, keduanya singgah di petak Mak.]
+
+Adik: (sedih) Ni… bibit nan di pinggia lah rabah.
+    Indonesia: Ni… bibit yang di pinggir sudah rebah.
+
+Uni: Iyo, Diak. Uni caliak.
+    Indonesia: Iya, Dik. Uni lihat.
+
+Adik: Kalau bisuak indak tagak baliak, baa?
+    Indonesia: Kalau besok tidak bisa tegak lagi, bagaimana?
+
+Uni: Bisuak kito caliak baliak, yo. Kini bantu Uni pasang daun pisang di atehnyo. Bia taduah bibit tu saketek.
+    Indonesia: Besok kita lihat lagi, ya. Sekarang bantu Uni memasang daun pisang di atasnya. Supaya bibit itu sedikit teduh.
+
+Adik: Beko kalau Mak batanyo, sia nan ka mangecek soal aia tadi?
+    Indonesia: Nanti kalau Mak bertanya, siapa yang akan menjelaskan soal air tadi?
+
+Uni: Kito nan mangecek baduo, Diak.
+    Indonesia: Kita yang menjelaskannya berdua, Dik.
+
+17. Ember di bawah tanggo
+    Indonesia: 17. Ember di bawah tangga
+[Mereka pulang ke rumah gadang dan menemui Mak.]
+
+Mak: Manga embernyo ditaruah jauah-jauah bana di bawah tanggo?
+    Indonesia: Kenapa embernya ditaruh jauh sekali di bawah tangga?
+
+Adik: Mak… aia tadi kami baok ka tigo nampan di petak bawah. Bibit kito cuma kami linduangi jo daun pisang.
+    Indonesia: Mak… air tadi kami bawa ke tiga nampan di petak bawah. Bibit kita hanya kami lindungi dengan daun pisang.
+
+Uni: (cemas) Pas pulang lah kami caliak, Mak. Ado babarapo batang di pinggia nan lah rabah.
+    Indonesia: Saat pulang sudah kami lihat, Mak. Ada beberapa batang di pinggir yang sudah rebah.
+
+Mak: Siko dulu. Duduaklah baduo. Lah makan?
+    Indonesia: Sini dulu. Duduklah berdua. Sudah makan?
+
+Adik: Mak… berang ka kami?
+    Indonesia: Mak… marah kepada kami?
+
+Mak: (cemas) Mak sadiah, Nak. Bibit di pinggia tu lah duo kali Mak samai. Masih ingek?
+    Indonesia: Mak sedih, Nak. Bibit di pinggir itu sudah dua kali Mak semai. Masih ingat?
+
+Adik: Iyo, Mak. Masih.
+    Indonesia: Iya, Mak. Masih.
+
+Mak: Tapi kalau aia tadi dibao ka siko, malam ko Pak Jamil nan duduak mamikiaan bibit di tigo nampan tu.
+    Indonesia: Tapi kalau air tadi dibawa ke sini, malam ini Pak Jamil yang duduk memikirkan bibit di tiga nampan itu.
+
+Mak: Bisuak kito upayokan lai nan masih bisa disalamaikkan. Kini makan dulu, yo. Uni masih harus baberes untuak bisuak.
+    Indonesia: Besok kita upayakan lagi yang masih bisa diselamatkan. Sekarang makan dulu, ya. Uni masih harus berkemas untuk besok.
+
+====================================================================
+BAB 5  |  SALAPEH UNI BARANGKEK
+    Indonesia: BAB 5  |  SEHABIS UNI BERANGKAT
+====================================================================
+
+MISI SAMPINGAN 5  |  Surek untuak Uni
+    Indonesia: MISI SAMPINGAN 5  |  Surat untuk Uni
+[Sebelum memeriksa tas untuk berpamitan, Adik bisa menulis surat di meja.]
+
+Adik: “Ni, bisuak adiak cubo bangun surang. Kok Uni rindu ka rumah, tanyo sajo: aianyo lah sampai di mano?”
+    Indonesia: “Ni, besok aku coba bangun sendiri. Kalau Uni rindu rumah, tanya saja: airnya sudah sampai di mana?”
+
+Adik: (senang) Taruah di salo-salo lipaikan baju Uni paliang ateh. Bia Uni baco di Padang.
+    Indonesia: Taruh saja di sela-sela lipatan baju Uni yang paling atas. Biar Uni membacanya di Padang.
+
+18. Sabalun pukua anam
+    Indonesia: 18. Sebelum pukul enam
+[Adik memeriksa tas Uni. Baca sisipan sesuai barang yang disiapkan.]
+
+[Jika Adik memetik mangga.]
+
+Uni: (senang) Patutlah barek tas Uni. Kironyo ado mangga di salo-salo baju!
+    Indonesia: Pantas saja tas Uni berat. Rupanya ada mangga di sela-sela baju!
+
+Adik: Beko dimakan pas lah sampai sajo, Ni. Jan di bus, takuik kanai bajunyo.
+    Indonesia: Nanti dimakan setelah sampai saja, Ni. Jangan di bus, takut bajunya terkena.
+
+[Jika Adik menulis surat.]
+
+Adik: Ni, bisuak kok lah sampai, bukaklah lipaikan baju paliang ateh, yo.
+    Indonesia: Ni, besok kalau sudah sampai, bukalah lipatan baju yang paling atas, ya.
+
+Uni: (senang) Manga? Nio malipaiknyo sakali lai?
+    Indonesia: Kenapa? Mau melipatnya sekali lagi?
+
+[Pagi berikutnya. Uni membangunkan Adik. Semua jalur berlanjut di sini.]
+
+Uni: Diak… bangun, Diak. Lah ampia pukua anam.
+    Indonesia: Dik… bangun, Dik. Sudah hampir pukul enam.
+
+Adik: Sabanta lai, Ni…
+    Indonesia: Sebentar lagi, Ni…
+
+Uni: (senang) Lah lupo? Katonyo nio ikuik Mak ka ulu.
+    Indonesia: Sudah lupa? Katanya mau ikut Mak ke hulu.
+
+Adik: (kaget) Hah? Bus Uni lah datang?
+    Indonesia: Hah? Bus Uni sudah datang?
+
+Uni: Alun. Masih sempat kito duduak di tanggo sabanta.
+    Indonesia: Belum. Kita masih sempat duduk di tangga sebentar.
+
+Adik: Ni… patang adiak sangajo lamo bana malipaik baju Uni.
+    Indonesia: Ni… kemarin aku sengaja lama sekali melipat baju Uni.
+
+Uni: Uni tau, Diak.
+    Indonesia: Uni tahu, Dik.
+
+Adik: Lah, kok Uni tau?
+    Indonesia: Lho, kok Uni tahu?
+
+Uni: (senang) Dek Uni pun sangajo mambongka baliak tas tu duo kali.
+    Indonesia: Karena Uni juga sengaja membongkar tas itu kembali dua kali.
+
+19. Tangan nan pakai galang
+    Indonesia: 19. Tangan yang memakai gelang
+[Di tangga rumah, Adik mengantar Uni berangkat.]
+
+Uni: Tu, busnyo lah datang. Diak, lambai-lambaikan tangannyo!
+    Indonesia: Itu, busnya sudah datang. Dik, lambaikan tanganmu!
+
+Adik: Nan pakai galang ko, kan? Nampak, Ni?
+    Indonesia: Yang memakai gelang ini, kan? Kelihatan, Ni?
+
+Uni: (senang) Nampak bana! Jago Mak, yo, Diak!
+    Indonesia: Kelihatan jelas! Jaga Mak, ya, Dik!
+
+Adik: (sedih) Hati-hati di jalan, Ni!
+    Indonesia: Hati-hati di jalan, Ni!
+
+20. Sekop nan dipakai baganti-ganti
+    Indonesia: 20. Sekop yang dipakai bergantian
+[Setelah bus menghilang di belokan, Adik menyusul warga di hulu.]
+
+Mak: Uni lah barangkek?
+    Indonesia: Uni sudah berangkat?
+
+Adik: Lah, Mak. Uni duduak dakek jandelo. Sampai ka balokan tu, Uni masih malambai.
+    Indonesia: Sudah, Mak. Uni duduk di dekat jendela. Sampai belokan itu, Uni masih melambai.
+
+Pak Jamil: (senang) Eh, lah datang nan punyo sekop! Patang kami pakai sekop ko baganti-ganti, Nak.
+    Indonesia: Eh, sudah datang yang punya sekop! Kemarin kami pakai sekop ini bergantian, Nak.
+
+Adik: Pak, baa kabanyo bibit di petak bawah?
+    Indonesia: Pak, bagaimana kabar bibit di petak bawah?
+
+Pak Jamil: Katigo-tigo nampan tu bibitnyo masih tagak. Tarimo kasih, Nak. Kini giliran kami mambantu sawah Mak.
+    Indonesia: Bibit di ketiga nampan itu masih tegak. Terima kasih, Nak. Sekarang giliran kami membantu sawah Mak.
+
+Mak: Banda baru ko tinggal disambuang ka bak, Diak. Ikuiklah patok nan lah dipasang urang kampuang tu, yo.
+    Indonesia: Saluran baru ini tinggal disambungkan ke bak, Dik. Ikutilah patok yang sudah dipasang warga kampung, ya.
+
+21. Banda nan mamuta
+    Indonesia: 21. Parit yang memutar
+[Adik menyambung parit baru melewati sisi yang aman di dekat longsoran.]
+
+Adik: (senang) Mak! Caliak, aia lah malir lewat balokan!
+    Indonesia: Mak! Lihat, airnya sudah mengalir melewati belokan!
+
+Mak: Baguih! Bia Mak jo Pak Jamil nan mangokohkan pinggianyo. Diak turun ka bawah, bukak pintu aianyo, yo.
+    Indonesia: Bagus! Biar Mak dan Pak Jamil yang memperkokoh tepinya. Adik turun ke bawah, buka pintu airnya, ya.
+
+Pak Jamil: Beko kami susua sambia baok rumpuik untuak ditanam di pinggia banda.
+    Indonesia: Nanti kami menyusul sambil membawa rumput untuk ditanam di tepi saluran.
+
+22. Bunyi dari pintu aia
+    Indonesia: 22. Suara dari pintu air
+[Di hilir, Adik menyambungkan seluruh saluran dan membuka aliran.]
+
+Adik: Lah malir lai aianyo. Deras bana bunyinyo dari siko.
+    Indonesia: Airnya sudah mengalir lagi. Deras sekali bunyinya dari sini.
+
+Adik: Kalau Uni masih ado di siko, pasti awak lah diajaknyo pulang.
+    Indonesia: Kalau Uni masih ada di sini, pasti aku sudah diajaknya pulang.
+
+Adik: (senang) Tapi awak caliak sampai ka ujuang dulu, lah!
+    Indonesia: Tapi aku mau memeriksa sampai ke ujung dulu, ah!
+
+23. Tigo nampan
+    Indonesia: 23. Tiga nampan
+[Adik memeriksa persemaian bersama.]
+
+Adik: Nur… Jamil… Sari… Alhamdulillah, sadonyo lah dapek aia.
+    Indonesia: Nur… Jamil… Sari… Alhamdulillah, semuanya sudah mendapat air.
+
+Adik: Kini tingga caliak bibit Mak.
+    Indonesia: Sekarang tinggal memeriksa bibit Mak.
+
+24. Di bawah daun pisang
+[Adik kembali ke petak keluarga. Mak ikut memeriksa bibit.]
+
+Adik: Mak, nan di pinggia masih rabah juo.
+    Indonesia: Mak, yang di pinggir masih rebah juga.
+
+Mak: Nan rabah tu kito cabuik beko. Cubo angkek daun pisangnyo. Caliak bibit nan di tangah tu.
+    Indonesia: Yang rebah itu kita cabut nanti. Coba angkat daun pisangnya. Lihat bibit yang di tengah itu.
+
+Adik: (senang) Mak! Ado nan lah mulai tagak baliak!
+    Indonesia: Mak! Ada yang sudah mulai tegak kembali!
+
+Mak: (senang) Alhamdulillah. Masih cukuik untuak ditanam. Beko kito atua jarak tanamnyo jo Pak Jamil, yo.
+    Indonesia: Alhamdulillah. Masih cukup untuk ditanam. Nanti kita atur jarak tanamnya bersama Pak Jamil, ya.
+
+Adik: Mak, bisuak bangunkan adiak lai, yo.
+    Indonesia: Mak, besok bangunkan aku lagi, ya.
+
+Mak: Ka ikuik Mak ka sawah lai?
+    Indonesia: Mau ikut Mak ke sawah lagi?
+
+Adik: Iyo. Ado kaba nan nio adiak caritokan ka Uni.
+    Indonesia: Iya. Ada kabar yang ingin kuceritakan kepada Uni.
+
+EPILOG A  |  Aia lah sampai
+    Indonesia: EPILOG A  |  Air sudah sampai
+[Jika Adik tidak menulis surat.]
+
+Adik: Beko pas Uni manelpon, awak nio Uni mandanga dulu bunyi aia dari sawah ko.
+    Indonesia: Nanti saat Uni menelepon, aku ingin Uni mendengar dulu suara air dari sawah ini.
+
+[Teks penutup]
+Sore tu, Uni mandanga bunyi aia lewat telepon.
+    Indonesia: Sore itu, Uni mendengar suara air lewat telepon.
+TAMAT
+
+EPILOG B  |  Surek dari rantau
+    Indonesia: EPILOG B  |  Surat dari rantau
+[Jika Adik menulis surat. Uni membalas dari Padang.]
+
+Uni: (senang) Diak, surek kau Uni dapek pas ka pakai baju karajo. Untuang kau lah mangecek. Kalau indak, ikuik tacuci.
+    Indonesia: Dik, suratmu Uni temukan saat akan memakai baju kerja. Untung kamu sudah memberitahu. Kalau tidak, bisa ikut tercuci.
+
+Uni: Tadi pagi Uni bangun pukua limo. Lah ampia Uni mambangunkan adiak di kasua sabalah.
+    Indonesia: Tadi pagi Uni bangun pukul lima. Uni hampir membangunkanmu di kasur sebelah.
+
+Uni: (sedih) Baru ingek, adiak masih di rumah. Bisuak kalau ka sawah, caritokan kaba bibit kito, yo. Uni manunggu.
+    Indonesia: Baru ingat, kamu masih di rumah. Besok kalau ke sawah, ceritakan kabar bibit kita, ya. Uni menunggu.
+
+[Teks penutup]
+Tigo hari sasudah itu, balasan partamo dari rantau sampai.
+    Indonesia: Tiga hari setelah itu, balasan pertama dari rantau tiba.
+“Diak, hari ko aianyo lah sampai di mano?”
+    Indonesia: “Dik, hari ini airnya sudah sampai di mana?”
+TAMAT
+
+====================================================================
+LAMPIRAN  |  DIALOG SAAT MENJELAJAH
+====================================================================
+
+Baris berikut bergantung pada tempat yang dikunjungi dan hal yang
+sudah dikerjakan Adik. Sebagian hanya muncul jika objek diperiksa
+di luar tugas utama. Petunjuk kontrol dan menu tidak dibacakan.
+
+A. Pak Jamil dan kabar dari sawah
+
+[Sebelum Adik melihat nama-nama di persemaian bersama.]
+
+Pak Jamil: Baru dari sawah, Nak? Kalau lewat petak bawah, tolong caliak nampan nan ado namo Bapak, yo.
+    Indonesia: Baru dari sawah, Nak? Kalau lewat petak bawah, tolong lihat nampan yang ada nama Bapak, ya.
+
+[Saat kembali setelah mendengar cerita Pak Jamil.]
+
+Adik: Pak Jamil masih manunggu kaba dari ulu.
+    Indonesia: Pak Jamil masih menunggu kabar dari hulu.
+
+[Setelah Adik dan Uni menyiram tiga nampan, sebelum Uni berangkat.]
+
+Pak Jamil: Tarimo kasih banyak, Nak. Bisuak pagi Bapak ikuik Mak ka ulu. Jan dipikua sadonyo surang-surang.
+    Indonesia: Terima kasih banyak, Nak. Besok pagi Bapak ikut Mak ke hulu. Jangan dipikul semuanya sendirian.
+
+[Saat Pak Jamil bekerja di hulu pada pagi berikutnya.]
+
+Pak Jamil: Bapak kokohkan pinggia banda ko dulu, yo. Bia indak runtuh lai kalau ujan turun.
+    Indonesia: Bapak perkokoh tepi saluran ini dulu, ya. Supaya tidak runtuh lagi kalau hujan turun.
+
+[Setelah air kembali mengalir.]
+
+Pak Jamil: (senang) Dari siko pun lah tadanga bunyi aia, Nak. Cubo caliak, lah sampai ka petak Mak atau alun?
+    Indonesia: Dari sini pun sudah terdengar suara air, Nak. Coba lihat, sudah sampai ke petak Mak atau belum?
+
+B. Rumah dan kampung
+
+[Adik mendekati pintu sebelum selesai berkemas.]
+
+Adik: Uni masih manunggu di dakek tas. Bantu Uni baberes dulu.
+    Indonesia: Uni masih menunggu di dekat tas. Bantu Uni berkemas dulu.
+
+[Tas diperiksa lagi.]
+
+Adik: Tas Uni lah siap. Baju paliang ateh masih rapi.
+    Indonesia: Tas Uni sudah siap. Baju paling atas masih rapi.
+
+[Di teras, dekat tempayan.]
+
+Adik: Di tempayan ado tulisan, “Sia sajo nan lewat, buliah minum.” Aia minumnyo tingga sacangkia.
+    Indonesia: Di tempayan ada tulisan, “Siapa saja yang lewat, boleh minum.” Air minumnya tinggal secangkir.
+
+[Saat memeriksa bangku.]
+
+Adik: Di bawah bangku ado bakeh cakaran. Pasti bakeh cakaran si Belang.
+    Indonesia: Di bawah bangku ada bekas cakaran. Pasti bekas cakaran si Belang.
+
+[Pagar belum disangga.]
+
+Adik: Kalau ado sabatang kayu nan kokoh, bisa dipakai untuak manyangga paga ko.
+    Indonesia: Kalau ada sebatang kayu yang kokoh, bisa dipakai untuk menyangga pagar ini.
+
+[Pagar sudah diperbaiki.]
+
+Adik: Paga lah kokoh baliak. Pas bana kayu tadi.
+    Indonesia: Pagar sudah kokoh kembali. Kayu tadi pas sekali.
+
+[Respons cadangan setelah berpamitan. Interaksi dengan mangga dan surat sudah dinonaktifkan di V4.]
+
+Adik: Uni lah barangkek. Beko awak kirim kaba dari siko.
+    Indonesia: Uni sudah berangkat. Nanti aku kirim kabar dari sini.
+
+[Saat memeriksa kembali foto keluarga.]
+
+Adik: Duo basadaro sadang balomba mananam padi di pamatang.
+    Indonesia: Dua bersaudara sedang berlomba menanam padi di pematang.
+
+[Respons cadangan untuk mangga. Buah yang sudah dipetik tidak bisa diperiksa lagi di V4.]
+
+Adik: Mangga nan lah masak. Elok untuak baka Uni di jalan.
+    Indonesia: Mangga yang sudah matang. Cocok untuk bekal Uni di jalan.
+
+[Saat memeriksa kembali surat.]
+
+Adik: Surek lah disilipkan di salo-salo lipaikan baju Uni.
+    Indonesia: Surat sudah diselipkan di sela-sela lipatan baju Uni.
+
+C. Titian, bak, dan bibit
+
+[Sebelum titian diperbaiki. Baca satu baris sesuai jumlah bambu.]
+
+Adik: Paralu tali Pak Jamil jo tigo batang batuang nan lah rabah. Batuang lah takumpua: 0 dari 3.
+    Indonesia: Perlu tali Pak Jamil dan tiga batang bambu yang sudah roboh. Bambu terkumpul: 0 dari 3.
+
+Adik: Paralu tali Pak Jamil jo tigo batang batuang nan lah rabah. Batuang lah takumpua: 1 dari 3.
+    Indonesia: Perlu tali Pak Jamil dan tiga batang bambu yang sudah roboh. Bambu terkumpul: 1 dari 3.
+
+Adik: Paralu tali Pak Jamil jo tigo batang batuang nan lah rabah. Batuang lah takumpua: 2 dari 3.
+    Indonesia: Perlu tali Pak Jamil dan tiga batang bambu yang sudah roboh. Bambu terkumpul: 2 dari 3.
+
+Adik: Paralu tali Pak Jamil jo tigo batang batuang nan lah rabah. Batuang lah takumpua: 3 dari 3.
+    Indonesia: Perlu tali Pak Jamil dan tiga batang bambu yang sudah roboh. Bambu terkumpul: 3 dari 3.
+
+[Sesudah titian diperbaiki.]
+
+Adik: Titian ko lah elok. Lah bisa dilewati baliak.
+    Indonesia: Titian ini sudah baik kembali. Sudah bisa dilewati lagi.
+
+[Ketika memeriksa bak lebih awal.]
+
+Adik: Bak ketek ko masih tatuik. Indak ado aia nan masuak dari banda utamo.
+    Indonesia: Bak kecil ini masih tertutup. Tidak ada air yang masuk dari saluran utama.
+
+[Setelah air diambil.]
+
+Adik: Bak cadangan lah kosong. Aia baru bisa masuak kok banda di ulu lah tasambuang.
+    Indonesia: Bak cadangan sudah kosong. Air baru bisa masuk kalau saluran di hulu sudah tersambung.
+
+[Sesudah aliran pulih.]
+
+Adik: Baknyo lah panuah baliak. Aia taruih malir ka sawah.
+    Indonesia: Baknya sudah penuh kembali. Air terus mengalir ke sawah.
+
+[Di petak keluarga.]
+
+Adik: Daun bibit Mak lah mangguluang. Tanah di bawahnyo ampia kariang.
+    Indonesia: Daun bibit Mak sudah menggulung. Tanah di bawahnya hampir kering.
+
+[Di persemaian bersama.]
+
+Adik: Nur, Jamil jo Sari. Ciek tampek pasemaian untuak tigo kaluarga.
+    Indonesia: Nur, Jamil, dan Sari. Satu tempat persemaian untuk tiga keluarga.
+
+[Respons cadangan saat membawa air. Di V4, pemain melihat petunjuk arah sebagai gantinya.]
+
+Adik: Embernyo barek. Salasaikan dulu urusan di pamatang.
+    Indonesia: Embernya berat. Selesaikan dulu urusan di pematang.
+
+D. Pengingat tujuan
+[Jika interaksi memicu petunjuk tugas aktif, Adik mengucapkan satu baris berikut.]
+
+[01. Bantu Uni baberes]
+    Indonesia: [01. Bantu Uni berkemas]
+Adik: Ka tas Uni di ateh peti sabalah kanan. Takan E untuak malipaik baju.
+    Indonesia: Pergi ke tas Uni di atas peti sebelah kanan. Tekan E untuk melipat baju.
+
+[02. Turun ka sawah]
+    Indonesia: [02. Turun ke sawah]
+Adik: Kalua lewat tanggo di salatan. Jan lupo baok ember dari rumah.
+    Indonesia: Keluar lewat tangga di selatan. Jangan lupa membawa ember dari rumah.
+
+[03. Parikso bibit Mak]
+    Indonesia: [03. Periksa bibit Mak]
+Adik: Balok ka kiri, lalu turun lewat celah paga. Ikuik jalua banda sawah Mak sesuai denah.
+    Indonesia: Belok ke kiri, lalu turun lewat celah pagar. Ikuti jalur saluran sawah Mak sesuai denah.
+
+[04. Caliak pasemaian basamo]
+    Indonesia: [04. Lihat persemaian bersama]
+Adik: Di ujuang pamatang, balok ka timua. Caliak namo di tigo nampan bibit.
+    Indonesia: Di ujung pematang, belok ke timur. Lihat nama pada tiga nampan bibit.
+
+[05. Tamui Pak Jamil]
+    Indonesia: [05. Temui Pak Jamil]
+Adik: Ka rumah baatok sirah di barat lauik. Tanyo Pak Jamil soal bibit nan ado namonyo.
+    Indonesia: Pergi ke rumah beratap merah di barat laut. Tanyakan kepada Pak Jamil soal bibit yang ada namanya.
+
+[06. Ambiak tali jo alaik karajo]
+    Indonesia: [06. Ambil tali dan alat kerja]
+Adik: Di sampiang jamuran dakek rumah Pak Jamil, ado guluangan tali jo sekop. Ambiak kaduonyo.
+    Indonesia: Di samping jemuran dekat rumah Pak Jamil ada gulungan tali dan sekop. Ambil keduanya.
+
+[07. Cari tigo batang batuang nan rabah]
+    Indonesia: [07. Cari tiga bambu jatuh]
+Adik: Ikuik rumpun batuang di utara. Ambiak batang nan lah rabah sajo, supayo akanyo tetap manahan tanah.
+    Indonesia: Susuri rumpun bambu di utara. Ambil batang yang sudah roboh saja supaya akarnya tetap menahan tanah.
+
+[08. Elokkan titian batuang]
+    Indonesia: [08. Perbaiki titian bambu]
+Adik: Di timua lauik, ikek tigo batang batuang jo tali. Baok sekop waktu manyubarang.
+    Indonesia: Di timur laut, ikat tiga batang bambu dengan tali. Bawa sekop saat menyeberang.
+
+[09. Caliak banda nan tatimbun]
+    Indonesia: [09. Lihat saluran yang tertimbun]
+Adik: Subarangi titian. Caliak banda nan tatimbun dari sisi nan aman.
+    Indonesia: Seberangi titian. Lihat saluran yang tertimbun dari sisi yang aman.
+
+[10. Antakan sekop ka Mak]
+    Indonesia: [10. Antarkan sekop ke Mak]
+Adik: Tamui Mak di sisi salatan longsoran. Tanyo bilo aia bisa malir baliak.
+    Indonesia: Temui Mak di sisi selatan longsoran. Tanyakan kapan air bisa mengalir kembali.
+
+[11. Cari jalan ka bak cadangan]
+    Indonesia: [11. Cari jalan ke bak cadangan]
+Adik: Pulang lewat jambatan di salatan. Tamui Uni dakek papan di timua rumah.
+    Indonesia: Pulang lewat jembatan di selatan. Temui Uni dekat papan di timur rumah.
+
+[12. Barasiahkan balokan]
+    Indonesia: [12. Bersihkan tikungan]
+Adik: Angkek rantiang nan di arah timua. Ikuik garih ameh nan manunjuakkan jalan Uni.
+    Indonesia: Angkat ranting yang ada di arah timur. Ikuti garis emas yang menunjukkan jalan Uni.
+
+[13. Ambiak siso aia di bak]
+    Indonesia: [13. Ambil sisa air di bak]
+Adik: Susua Uni ka bak aia ketek di sampiang pintu aia, di ujuang jalan arah salatan.
+    Indonesia: Susul Uni ke bak air kecil di samping pintu air, di ujung jalan arah selatan.
+
+[14. Panggia Uni di simpang jalan]
+    Indonesia: [14. Panggil Uni di persimpangan]
+Adik: Ikuik pamatang ka kiri, lewati nampan urang kampuang. Takan E di simpang jalan.
+    Indonesia: Ikuti pematang ke kiri, lewati nampan warga kampung. Tekan E di persimpangan.
+
+[15. Baok ember ka bibit basamo]
+    Indonesia: [15. Bawa ember ke bibit bersama]
+Adik: Baliak ka kanan jo Uni. Bagi anam gayuang aia sesuai jumlah barih bibit nan kariang.
+    Indonesia: Kembali ke kanan bersama Uni. Bagi enam gayung air sesuai jumlah barisan bibit yang kering.
+
+[16. Caliak bibit Mak]
+    Indonesia: [16. Tengok bibit Mak]
+Adik: Di jalan pulang, singgah ka petak Mak. Caliak apo bibitnyo masih bisa batahan.
+    Indonesia: Di jalan pulang, singgah ke petak Mak. Lihat apakah bibitnya masih bisa bertahan.
+
+[17. Pulang basamo Uni]
+    Indonesia: [17. Pulang bersama Uni]
+Adik: Pulang ka rumah gadang, istirahaik dulu. Bisuak pagi bus Uni barangkek.
+    Indonesia: Pulang ke rumah gadang, istirahat dulu. Besok pagi bus Uni berangkat.
+
+[18. Titip pasan sabalun barangkek]
+    Indonesia: [18. Titip pesan sebelum berangkat]
+Adik: Kalau nio, tulih surek di meja sabalah kanan. Caliak tas Uni kalau lah siap bapamitan.
+    Indonesia: Kalau mau, tulis surat di meja sebelah kanan. Periksa tas Uni kalau sudah siap berpamitan.
+
+[19. Anta Uni ka tanggo]
+    Indonesia: [19. Antar Uni ke tangga]
+Adik: Kalua lewat pintu salatan, anta Uni ka tanggo. Uni ka barangkek marantau.
+    Indonesia: Keluar lewat pintu selatan, antar Uni ke tangga. Uni akan berangkat merantau.
+
+[20. Susua Mak jo urang kampuang di ulu]
+    Indonesia: [20. Susul Mak dan warga di hulu]
+Adik: Susua Mak ka ulu lewat jambatan salatan atau titian batuang.
+    Indonesia: Susul Mak ke hulu lewat jembatan selatan atau titian bambu.
+
+[21. Sambuangkan banda baru]
+    Indonesia: [21. Sambung parit baru]
+Adik: Caliak jalua di pinggia longsoran basamo urang kampuang. Sambuangkan banda baru ka bak.
+    Indonesia: Lihat jalur di tepi longsoran bersama warga kampung. Sambungkan saluran baru ke bak.
+
+[22. Bukak aliran aia ka sawah]
+    Indonesia: [22. Buka aliran ke sawah]
+Adik: Turun ka pintu aia di tanggara. Sambuangkan sadonyo bagian banda.
+    Indonesia: Turun ke pintu air di tenggara. Sambungkan semua bagian saluran.
+
+[23. Parikso nampan urang kampuang]
+    Indonesia: [23. Cek nampan warga]
+Adik: Caliak apakah aia lah sampai ka katigo nampan nan ado namonyo.
+    Indonesia: Lihat apakah air sudah sampai ke ketiga nampan yang ada namanya.
+
+[24. Baliak ka petak Mak]
+    Indonesia: [24. Kembali ke petak keluarga]
+Adik: Jalan ka kiri, baliak ka petak Mak. Caliak bibit nan ditinggaan patang.
+    Indonesia: Berjalan ke kiri, kembali ke petak Mak. Lihat bibit yang ditinggalkan kemarin.
+
+AKHIR NASKAH
