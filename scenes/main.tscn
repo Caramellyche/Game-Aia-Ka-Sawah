@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://155xx7s6y6ta"]
 
 [ext_resource type="Script" uid="uid://blyusjbdydqg5" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://vh2w5xv0bqqt" path="res://scripts/companion_ai.gd" id="2_companion_ai"]
+[ext_resource type="Texture2D" uid="uid://diuf8164m176c" path="res://assets/actors/uni/idle.png" id="3_uni_idle"]
+[ext_resource type="Texture2D" path="res://assets/props/bridge.png" id="4_bridge"]
+[ext_resource type="Script" path="res://scripts/channel_board.gd" id="5_channel_board"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sgp6g"]
 load_path = "res://.godot/imported/idle.png-e07b6ad4f19fcb38c09a2aa7105cc8b2.ctex"
@@ -22,6 +26,13 @@ texture = SubResource("CompressedTexture2D_sgp6g")
 hframes = 4
 vframes = 4
 
+[node name="Uni" type="Sprite2D" parent="Dunia" unique_id=309737978]
+texture = ExtResource("3_uni_idle")
+hframes = 4
+vframes = 4
+frame = 4
+script = ExtResource("2_companion_ai")
+
 [node name="Tas" type="Sprite2D" parent="Dunia" unique_id=1584318757]
 position = Vector2(530, 304)
 texture = SubResource("CompressedTexture2D_0wfyh")
@@ -30,8 +41,26 @@ texture = SubResource("CompressedTexture2D_0wfyh")
 z_index = -5
 centered = false
 
+[node name="Titian" type="Sprite2D" parent="Dunia"]
+visible = false
+z_index = -2
+position = Vector2(600, 100)
+texture = ExtResource("4_bridge")
+
+[node name="TandaTitian" type="Label" parent="Dunia"]
+visible = false
+z_index = 1
+offset_left = 520.0
+offset_top = 77.0
+offset_right = 616.0
+offset_bottom = 92.0
+theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E: Simpul Titian"
+horizontal_alignment = 1
+
 [node name="Kamera" type="Camera2D" parent="." unique_id=1673800769]
-enabled = true
 zoom = Vector2(2, 2)
 
 [node name="Lapisan" type="CanvasLayer" parent="." unique_id=1951616884]
@@ -41,3 +70,20 @@ offset_left = 30.0
 offset_top = 30.0
 offset_right = 70.0
 offset_bottom = 53.0
+
+[node name="Tujuan" type="Label" parent="Lapisan" unique_id=518211762]
+offset_left = 30.0
+offset_top = 60.0
+offset_right = 70.0
+offset_bottom = 83.0
+
+[node name="PapanTitian" type="Control" parent="Lapisan"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_channel_board")
