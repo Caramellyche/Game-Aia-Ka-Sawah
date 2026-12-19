@@ -1,61 +1,503 @@
 extends Node2D
 
-@onready var adik: Sprite2D = $Dunia/Adik
-@onready var tas: Sprite2D = $Dunia/Tas
-@onready var latar: Sprite2D = $Dunia/Latar
-@onready var kamera: Camera2D = $Kamera
-@onready var pesan: Label = $Lapisan/Pesan
+const Actor=preload("res://scripts/actor.gd")
+const Journal=preload("res://scripts/quest_manager.gd")
+const Trails=preload("res://scripts/trails.gd")
+const Companion=preload("res://scripts/companion_ai.gd")
+var story=Journal.new()
+var channels=preload("res://scripts/channels.gd").new()
+var trails=Trails.new()
+var ai=Companion.new()
+var player=Actor.new()
+var uni=Actor.new()
+var mak=Actor.new()
+var jamil=Actor.new()
+@onready var scene=$Dunia
+@onready var camera=$Kamera
+@onready var hud=$Lapisan/HUD
+var inside=false
+var panel="title"
+var time=0.0
+var step_timer=0.0
+var selection=0
+var tip=""
+var tip_time=0.0
+var objects=[]
+var extras={}
+var sounds={}
+var guide=false
+var quiet=false
+var closing=false
+var water_time=0.0
+var objective_timer=0.0
+var previous_task=""
+var target_hint=""
+var hint_path=[]
+var patrol=true
+var backdrop
+var flowers=[]
+var trays=[]
+var reveal=0.0
+var elapsed=0.0
+var scoops=[0,0,0]
+var tray_index=0
+var melody=""
+var last_prompt=""
+const FAMILY=Vector2(276,484)
+const NEED=[1,3,2]
+const NAMES=["Nur","Jamil","Sari"]
+const PUZZLES={"bibit":0,"jembatan":1,"parit":2,"mengalir":3}
 
-var di_rumah := true
-var sudah_berkemas := false
-const PINTU_DALAM := Vector2(168, 168)
-const PINTU_LUAR := Vector2(424, 408)
+func prop(path,point,layer=0):
+	var sprite=Sprite2D.new()
+	sprite.texture=load("res://assets/"+path+".png")
+	sprite.position=point
+	sprite.z_index=layer
+	scene.add_child(sprite)
+	return sprite
 
-func _ready() -> void:
-	pindah(true)
+func _ready():
+	get_tree().set_auto_accept_quit(false)
+	backdrop=prop("map/world",Vector2.ZERO,-5)
+	backdrop.centered=false
+	for item in trails.layout.props:
+		if item[0]=="bunga" and item[1]==552 and item[2]==493:continue
+		var tree=prop("props/"+item[0],Vector2(item[1],item[2]))
+		tree.offset.y=-tree.texture.get_height()/2.0
+		objects.append(tree)
+	for pair in [[player,"Adik"],[uni,"Uni"],[mak,"Mak"],[jamil,"Jamil"]]:
+		pair[0].setup(pair[1])
+		scene.add_child(pair[0])
+	extras.gate=prop("props/gate",Vector2(712,535))
+	extras.bak=prop("props/bak_isi",Vector2(744,516))
+	extras.keluarga=prop("props/kering",FAMILY)
+	extras.simpang=prop("props/simpang",Vector2(393,494))
+	extras.ember=prop("items/jernih",Vector2.ZERO,2)
+	for i in 3:
+		trays.append(prop("props/kering",Vector2(496+40*i,489)))
+	extras.bridge=prop("props/bridge",Vector2(600,100),-2)
+	extras.return_bridge=prop("props/bridge",Vector2(716,312),-2)
+	extras.return_bridge.rotation=PI/2
+	extras.wood=prop("props/branch",Vector2(712,407))
+	extras.fence=prop("props/fence",Vector2(479,437))
+	extras.cat=prop("props/cat",spot("kucing"))
+	for k in ["bambu1","bambu2","bambu3","tali","mangga"]:
+		var item="bambu" if k.begins_with("bambu") else k
+		extras[k]=prop("items/"+item,spot(k))
+	for k in ["tas","surat","foto"]:
+		extras[k]=prop("items/"+k,spot(k)+Vector2(0,-15))
+	for i in range(36):
+		var type=["grass","butterfly","leaf","grass","bird"][i%5]
+		var origin=Vector2(58+i*139%838,72+i*53%478)
+		flowers.append([prop("effects/"+type,origin),origin,type])
+	for id in ["pagi","pamit","tap","langkah","kayu","burung","air","angin","tuang"]:
+		var sound=AudioStreamPlayer.new()
+		sound.stream=load("res://assets/audio/"+id+".wav")
+		sound.volume_db={"air":-30,"angin":-22,"tap":-18,"burung":-12}.get(id,-9)
+		add_child(sound)
+		sounds[id]=sound
+	for id in ["angin","air"]:
+		sounds[id].finished.connect(play_sound.bind(id))
+		play_sound(id)
+	set_area(false)
+	player.position=Vector2(392,408)
+	uni.position=Vector2(438,408)
+	camera.position=Vector2(415,346)
+	hud.game=self
+	hud.queue_redraw()
 
-func pindah(masuk: bool) -> void:
-	di_rumah = masuk
-	tas.visible = masuk
-	tas.position = Vector2(264, 136)
-	if masuk:
-		latar.texture = preload("res://assets/map/room.png")
-		adik.position = Vector2(160, 136)
-		kamera.position = Vector2(160, 96)
-		pesan.text = "E: tas di kanan. Pintu keluar di tengah bawah."
-	else:
-		latar.texture = preload("res://assets/map/world.png")
-		adik.position = PINTU_LUAR
-		kamera.position = adik.position
-		pesan.text = "Di luar. Tekan E di titik ini untuk masuk lagi."
+func play_sound(id):
+	if not quiet and DisplayServer.get_name()!="headless":sounds[id].play()
 
-func _process(delta: float) -> void:
-	var arah := Vector2.ZERO
-	arah.x = int(Input.is_key_pressed(KEY_D)) - int(Input.is_key_pressed(KEY_A))
-	arah.y = int(Input.is_key_pressed(KEY_S)) - int(Input.is_key_pressed(KEY_W))
-	var cepat := 91.0 if Input.is_key_pressed(KEY_SHIFT) else 55.0
-	var tujuan := adik.position + arah.normalized() * cepat * delta
-	if di_rumah:
-		adik.position = tujuan.clamp(Vector2(20, 74), Vector2(300, 168))
-	else:
-		adik.position = tujuan.clamp(Vector2(16, 20), Vector2(944, 588))
-		kamera.position = adik.position.clamp(Vector2(240, 152), Vector2(720, 456))
-	# ANIMASI
+func music(id):
+	if melody==id:return
+	if melody!="":sounds[melody].stop()
+	melody=id
+	if id!="":play_sound(id)
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not (event is InputEventKey):
+func _notification(what):
+	if what!=NOTIFICATION_WM_CLOSE_REQUEST or closing or not is_inside_tree():return
+	closing=true
+	quiet=true
+	set_process(false)
+	set_process_unhandled_key_input(false)
+	for sound in sounds.values():sound.stop()
+	# Let the audio mixer release both looping tracks before teardown.
+	await get_tree().create_timer(0.15).timeout
+	get_tree().quit()
+
+func start():
+	story=Journal.new()
+	panel=""
+	guide=false
+	set_area(true)
+	story.tell("awal")
+
+func spot(key):
+	if key=="jamil":return jamil.position
+	if key=="mak":return mak.position
+	return trails.center(Trails.ROOM[key] if Trails.ROOM.has(key) else Trails.OUT[key])
+
+func set_area(is_room):
+	inside=is_room
+	hint_path.clear()
+	tip_time=0
+	player.clip=0
+	player.held.texture=null
+	backdrop.texture=load("res://assets/map/room.png" if inside else "res://assets/map/world.png")
+	for obj in objects:obj.visible=not inside
+	for fx in flowers:fx[0].visible=not inside
+	mak.visible=not inside
+	jamil.visible=not inside
+	mak.position=Vector2(680,216)
+	jamil.position=Vector2(152,231)
+	player.position=Vector2(160,136) if inside else Vector2(424,408)
+	uni.position=Vector2(207,124) if inside else Vector2(456,408)
+	player.direction=0
+	uni.direction=0
+	ai.reset(uni,trails)
+	refresh()
+	if story.done("temu") and not story.done("pintu") and not inside:ai.gate()
+	move_camera()
+
+func refresh():
+	trails.update(inside,story)
+	hint_path.clear()
+	var dawn=story.done("pagi")
+	uni.visible=not dawn or (not story.talk.is_empty() and story.talk[0][0]=="Uni")
+	for tray in trays:tray.visible=not inside
+	mak.visible=not inside or (inside and (not story.done("tas") or (story.done("pulang") and not story.done("pamit"))))
+	mak.position=Vector2(113,110) if inside else Vector2(680,216)
+	if not inside and story.done("hilir_pagi"):mak.position=Vector2(328,469)
+	if dawn:jamil.position=Vector2(719,218)
+	if story.done("pulang") and not dawn:music("pamit")
+	elif panel=="title" or (inside and not story.done("keluar")) or story.done("mengalir"):music("pagi")
+	else:music("")
+	sounds.air.volume_db=-50 if inside else -24
+	sounds.angin.volume_db=-42 if inside else -16
+	player.cargo=null
+	if not inside:
+		if story.bag.has("bambu"):player.cargo=preload("res://assets/items/bambu.png")
+	for key in extras:
+		var is_room=key in ["tas","surat","foto"]
+		extras[key].visible=inside==is_room
+	if inside:
+		extras.tas.visible=not story.done("pamit")
+		extras.surat.visible=not story.done("pamit") and not story.done("surat")
 		return
-	if not event.pressed or event.echo or event.keycode != KEY_E:
+	extras.ember.visible=story.carrying() and story.done("simpang")
+	extras.simpang.visible=not story.done("siram")
+	extras.bak.texture=load("res://assets/props/bak_%s.png"%("kosong" if story.done("pintu") and not story.done("mengalir") else "isi"))
+	var family="kering"
+	if story.done("kering"):family="teduh"
+	if story.done("tamat"):family="pulih"
+	extras.keluarga.texture=load("res://assets/props/"+family+".png")
+	for tray in trays:
+		tray.texture=load("res://assets/props/"+("basah" if story.done("siram") else "kering")+".png")
+	for key in ["bambu1","bambu2","bambu3","mangga","tali","kucing"]:
+		if extras.has(key):extras[key].visible=not story.done(key)
+	extras.wood.visible=not story.done("ranting")
+	extras.mangga.visible=not story.done("mangga") and not story.done("pamit")
+	extras.bridge.visible=story.done("jembatan")
+	extras.return_bridge.visible=story.done("mak")
+	extras.fence.rotation=0 if story.done("pagar") else 0.23
+	extras.gate.position.y=525 if story.done("mengalir") else 535
+	extras.cat.visible=true
+	if story.done("kembali"):extras.cat.position=Vector2(180,235)
+	elif not story.done("kucing"):extras.cat.position=spot("kucing")
+
+func route_to(key):
+	if not trails.stops.has(key):return []
+	return trails.path(trails.cell(player.position),trails.cell(spot(key)))
+
+func nearby():
+	return trails.nearest(player.position,story,spot)
+
+func close_text():
+	story.talk.clear()
+	reveal=0
+	if story.done("pagi"):uni.visible=false
+	if inside and not story.done("tas"):mak.visible=false
+	if story.done("tamat"):panel="end"
+	elif last_prompt=="simpang" and not story.done("simpang"):panel="reply"
+	last_prompt=""
+
+func message(text):
+	tip=text
+	tip_time=3.0
+
+func interact(key,solved=false):
+	if key=="":
+		message("Dekati benda atau orang. Tekan M untuk jejak tujuan.")
 		return
-	if di_rumah and adik.position.distance_to(tas.position) <= 25.0:
-		sudah_berkemas = true
-		pesan.text = "Uni: Tas sudah siap. Ayo ke pintu di tengah bawah."
-	elif di_rumah and adik.position.distance_to(PINTU_DALAM) <= 25.0:
-		if sudah_berkemas:
-			pindah(false)
-		else:
-			pesan.text = "Bantu Uni berkemas dulu di sebelah kanan."
-	elif not di_rumah and adik.position.distance_to(PINTU_LUAR) <= 25.0:
-		pindah(true)
-	else:
-		pesan.text = "Dekati tas atau pintu, lalu tekan E."
+	var step=story.task()[0]
+	var correct=story.objective()==key
+	if story.carrying() and not correct:
+		message("Bawa ember ke tanda emas di pematang.")
+		return
+	if correct and not solved and PUZZLES.has(step):
+		open_board(PUZZLES[step])
+		return
+	if correct and step=="pintu":
+		if not ai.arrived:
+			message("Tunggu Uni sampai di bak cadangan.")
+			return
+	if correct and step=="simpang":
+		last_prompt=key
+		story.reward=""
+		story.tell("simpang")
+		player.direction=3
+		uni.direction=1
+		return
+	if correct and step=="siram" and not solved:
+		panel="water"
+		tip_time=0
+		return
+	var old_area=inside
+	story.act(key)
+	if key=="keluar" and story.done("keluar"):set_area(false)
+	elif key=="rumah":set_area(true)
+	else:refresh()
+	if correct and step in ["ranting","temu"]:
+		ai.gate()
+	if correct and step=="pintu":
+		ai.reset(uni,trails)
+		uni.cargo=preload("res://assets/items/jernih.png")
+		player.position=spot("pintu")
+		move_uni(0)
+	if correct and step=="siram":
+		ai.reset(uni,trails)
+		play_sound("tuang")
+	if correct and step=="mengalir":
+		water_time=0
+		play_sound("tuang")
+	if correct and step=="pagi":
+		uni.visible=true
+		uni.direction=3
+	if correct and step=="pamit":mak.visible=false
+	if old_area==inside:
+		var anim="pickup" if story.reward!="" else "interact"
+		if key in ["pagar","jembatan"] and story.done(key):anim="repair"
+		if key=="bangku":anim="sit"
+		if key=="longsor":anim="surprise"
+		if correct and step=="mengalir":anim="lever"
+		player.action(anim,"" if step=="pintu" else story.reward)
+	if story.reward!="":message("+ "+story.ITEMS[story.reward][0])
+	play_sound("tap")
+
+func open_board(index):
+	channels.begin(index)
+	tip_time=0
+	panel="channels"
+
+func press_board(k):
+	match k:
+		KEY_ESCAPE:
+			panel=""
+			return
+		KEY_W,KEY_UP:channels.cursor=posmod(channels.cursor-4,12)
+		KEY_S,KEY_DOWN:channels.cursor=(channels.cursor+4)%12
+		KEY_A,KEY_LEFT:channels.cursor=posmod(channels.cursor-1,12)
+		KEY_D,KEY_RIGHT:channels.cursor=(channels.cursor+1)%12
+		KEY_E,KEY_SPACE:
+			channels.turn()
+			tip_time=0
+			play_sound("tap")
+		KEY_ENTER:
+			if not channels.connected():
+				message("Ujungnya belum tersambung.")
+				return
+			panel=""
+			interact(story.objective(),true)
+
+func water_key(k):
+	tip_time=0
+	match k:
+		KEY_ESCAPE:panel=""
+		KEY_LEFT,KEY_A:tray_index=posmod(tray_index-1,3)
+		KEY_RIGHT,KEY_D:tray_index=(tray_index+1)%3
+		KEY_UP,KEY_W,KEY_E:
+			if scoops[0]+scoops[1]+scoops[2]<6:scoops[tray_index]+=1
+			else:message("Sudah enam. Tekan S untuk mengambil kembali satu gayung.")
+		KEY_DOWN,KEY_S:scoops[tray_index]=maxi(0,scoops[tray_index]-1)
+		KEY_ENTER:
+			if scoops==NEED:
+				panel=""
+				interact("hilir",true)
+			else:message("Cek lagi. Satu gayung untuk tiap baris yang kering.")
+	play_sound("tap")
+
+func _unhandled_key_input(event):
+	if not event.pressed or event.echo:return
+	var k=event.keycode
+	if k==KEY_V:
+		quiet=not quiet
+		for s in sounds.values():s.stream_paused=quiet
+		if not quiet and melody!="" and not sounds[melody].playing:play_sound(melody)
+		return
+	if panel=="reply":
+		if k in [KEY_1,KEY_2]:
+			panel=""
+			story.reply(1 if k==KEY_1 else 2)
+			uni.cargo=null
+			extras.ember.visible=true
+			tip_time=0
+			uni.position=player.position-Vector2(26,0)
+			move_uni(0)
+		return
+	if panel=="water":
+		water_key(k)
+		return
+	if panel=="channels":
+		press_board(k)
+		return
+	if panel=="title" or panel=="end":
+		if k in [KEY_ENTER,KEY_SPACE,KEY_E]:
+			if panel=="end":get_tree().reload_current_scene()
+			else:start()
+		return
+	if not story.talk.is_empty():
+		if k in [KEY_SPACE,KEY_ENTER,KEY_E]:
+			if reveal<story.talk[0][1].length():
+				reveal=story.talk[0][1].length()
+				return
+			story.talk.pop_front()
+			reveal=0
+			if story.talk.is_empty():close_text()
+			play_sound("tap")
+		return
+	if k==KEY_ESCAPE:
+		panel="pause" if panel=="" else ""
+	elif k==KEY_Q:panel="" if panel=="journal" else "journal"
+	elif k==KEY_TAB:
+		selection=0
+		panel="" if panel=="bag" else "bag"
+	elif panel=="bag":
+		var shifts={KEY_LEFT:-1,KEY_RIGHT:1,KEY_UP:-4,KEY_DOWN:4,KEY_A:-1,KEY_D:1,KEY_W:-4,KEY_S:4}
+		selection=posmod(selection+shifts.get(k,0),12)
+	elif panel=="":
+		if k==KEY_E:interact(nearby())
+		elif k==KEY_M:guide=not guide
+
+func move_camera():
+	camera.position=Vector2(160,96) if inside else player.position.clamp(Vector2(240,152),Vector2(720,456)).round()
+
+func move_uni(delta):
+	if story.done("pagi"):return
+	if story.carrying():
+		var previous=uni.position
+		uni.position=player.position+Vector2(-26,0)
+		uni.step(delta,uni.position-previous)
+		extras.ember.position=(player.position+uni.position)/2+Vector2(0,-7+round(sin(player.timer*10)))
+		return
+	ai.tick(delta,player)
+
+func walk(delta,vector,sprint):
+	var start_at=player.position
+	if story.carrying():
+		vector.y=0
+		sprint=false
+	var shift=vector.normalized()*minf(4.0,delta*(91.0 if sprint else 55.0))
+	for part in [Vector2(shift.x,0),Vector2(0,shift.y)]:
+		var next=player.position+part
+		if trails.valid(trails.cell(next+part.normalized()*3)):
+			player.position=next
+	if story.carrying():
+		player.position=Vector2(clampf(player.position.x,384,712),520)
+	player.step(delta,player.position-start_at,sprint)
+	if player.position!=start_at:
+		step_timer-=delta
+		if step_timer<=0:
+			step_timer=0.21 if sprint else 0.34
+			play_sound("kayu" if inside else "langkah")
+			var cell=trails.cell(player.position)
+			var splash=not inside and (cell.x==40 and cell.y in range(26,32) or player.position.x>730)
+			var dust=prop("effects/"+("splash" if splash else "dust"),player.position)
+			var tween=create_tween()
+			tween.tween_property(dust,"modulate:a",0.0,0.3)
+			tween.tween_callback(dust.queue_free)
+
+func current_target():
+	var key=story.objective()
+	if not trails.stops.has(key):return "keluar" if inside else "rumah"
+	if key.begins_with("bambu"):
+		var nearest_dist=INF
+		for b in ["bambu1","bambu2","bambu3"]:
+			var dist=player.position.distance_to(spot(b))
+			if dist<nearest_dist and not story.done(b):
+				nearest_dist=dist
+				key=b
+	return key
+
+func update_trail(delta):
+	var key=current_target()
+	if previous_task!=key:
+		objective_timer=0
+		previous_task=key
+	else:objective_timer+=delta
+	if guide or objective_timer>35:
+		if target_hint!=key or hint_path.is_empty() or hint_path[0]!=trails.cell(player.position) or hint_path.back()!=trails.cell(spot(key)):
+			target_hint=key
+			hint_path=route_to(key)
+	else:hint_path=[]
+	if not story.done("temu") or story.done("pintu"):return
+	if ai.arrived and not story.done("ranting") and objective_timer>12 and objective_timer-delta<=12:
+		message("Uni menunggu di bak. Singkirkan kayu di tikungan.")
+
+func _process(delta):
+	time+=delta
+	hud.queue_redraw()
+	queue_redraw()
+	if panel=="title":
+		player.step(delta)
+		uni.step(delta)
+		return
+	if panel not in ["pause","end","bag","journal"]:elapsed+=delta
+	if not story.talk.is_empty():reveal=minf(reveal+delta*35,story.talk[0][1].length())
+	tip_time-=delta
+	if panel!="" or not story.talk.is_empty():
+		player.step(delta)
+		if story.done("pagi") and uni.visible and not story.talk.is_empty():
+			uni.step(delta,Vector2.LEFT)
+			uni.position.x-=delta*42
+			uni.visible=uni.position.x>304
+		else:uni.step(delta)
+		return
+	var vector=Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+	walk(delta,vector,Input.is_key_pressed(KEY_SHIFT))
+	move_camera()
+	if not inside:
+		move_uni(delta)
+		mak.step(delta)
+		var dest=Vector2(184 if patrol else 136,232)
+		var last=jamil.position
+		if not story.done("pagi") and jamil.position.distance_to(player.position)>48:
+			jamil.position=last.move_toward(dest,delta*9)
+		if jamil.position==dest:patrol=not patrol
+		jamil.step(delta,jamil.position-last)
+		if story.done("kucing") and not story.done("kembali"):
+			var gap=extras.cat.position.distance_to(player.position)
+			if gap>26:extras.cat.position=extras.cat.position.move_toward(player.position,delta*96)
+		for fx in flowers:
+			var near=player.position.distance_to(fx[1])<55
+			var fly=fx[2] in ["bird","butterfly"]
+			fx[0].position=fx[0].position.move_toward(fx[1]+(Vector2(25,-45) if near and fly else Vector2.ZERO),delta*40)
+			fx[0].rotation=sin(time*6+fx[1].x)*(0.35 if near or fly else 0.08)
+			if fx[2]=="leaf":fx[0].position=fx[1]+Vector2(7*sin(time),fmod(time*12+fx[1].y,50))
+		if fmod(time,14.0)<delta:play_sound("burung")
+		if story.done("mengalir"):water_time+=delta
+		for obj in objects:
+			var gap=obj.position-player.position
+			obj.modulate.a=0.5 if gap.y>=0 and gap.y<obj.texture.get_height() and abs(gap.x)<obj.texture.get_width()*0.48 else 1.0
+	sounds.air.volume_db=-50 if inside else clampf(-8-abs(player.position.x-780)*0.065,-40,-8)
+	update_trail(delta)
+
+func _draw():
+	if inside:return
+	if story.done("mengalir"):
+		var end_x=maxf(310,710-water_time*190)
+		draw_line(Vector2(710,550),Vector2(end_x,550),Color("3cc5c0"),6)
+		for i in range(20):
+			var x=708-fmod(i*20+time*38,400)
+			if x>end_x:draw_line(Vector2(x,550),Vector2(x+5,550),Color("cdf9cf"),2)
+		if end_x<=312:draw_line(Vector2(312,550),Vector2(312,480),Color("4ed6c5"),5)

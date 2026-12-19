@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl62mimlxuuwb"
-path="res://.godot/imported/walk.png-8d55cf57c6ff98dc80f0032072978342.ctex"
+uid="uid://bijnswa80ng1p"
+path="res://.godot/imported/normal.png-300bbb2ed29a27ad645f9c19463b3525.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/actors/adik/walk.png"
-dest_files=["res://.godot/imported/walk.png-8d55cf57c6ff98dc80f0032072978342.ctex"]
+source_file="res://assets/portraits/Jamil/normal.png"
+dest_files=["res://.godot/imported/normal.png-300bbb2ed29a27ad645f9c19463b3525.ctex"]
 
 [params]
 

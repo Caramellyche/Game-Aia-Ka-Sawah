@@ -1,0 +1,287 @@
+[awal]
+Uni/senang: Dek, baju itu sudah kau lipat tiga kali.
+Adik: Bagian sini masih kusut.
+Uni: Itu lipatannya.
+Adik: Oh.
+Uni: Kalau mau ikut Uni ke Padang, coba kau yang masuk tas. Bajunya biar tinggal di rumah.
+Adik/senang: Geser sedikit, Ni. Muat, kok.
+Mak/serius: Kalian sudah bangun? Mak mau ke hulu dulu. Tebing di atas sana runtuh semalam.
+Uni/cemas: Mak, rumah orang kena?
+Mak: Semua selamat. Tapi tanahnya menutup saluran sawah. Air sudah berhenti dari tadi malam.
+Mak: Tolong tengok bibit kita, ya. Nanti susul Mak lewat kampung. Jangan dekat-dekat tebing.
+Uni: Iya, Mak. Dek, tolong masukkan baju yang kau pegang itu.
+
+[tas]
+Adik: Uni, ini tiketnya untuk besok pagi?
+Uni: Jam enam. Kalau terlambat, hari pertama kerja di kedai Amak Eni bisa-bisa Uni kena marah.
+Adik: Kalau hari keduanya saja Uni datang?
+Uni/senang: Baru mau merantau, sudah diajari bolos.
+Adik/sedih: Biasanya kalau Mak ke sawah, aku sama Uni di rumah.
+Uni: Sini tanganmu. Ingat gelang yang kita buat waktu menunggu hujan reda?
+Adik: Yang satu lagi patah.
+Uni: Sudah Uni sambung. Yang ini kau pakai. Besok waktu bus lewat, lambaikan tangan yang ini, ya.
+Adik: Memangnya Uni bisa lihat dari dalam bus?
+Uni/senang: Bisa kalau kau bangun. Ayo, bawa ember kecil di tangga itu.
+
+[keluar]
+Uni: Lewat celah pagar sebelah kiri. Bibit Mak di ujung jalan turun.
+Adik: Ni, biasanya dari sini saja sudah kedengaran airnya.
+Uni/cemas: Iya. Sekarang sepi sekali.
+
+[bibit]
+Adik: Parit kecilnya nyambung sampai ke atas. Tapi di sini bahkan tak ada yang menetes.
+Uni/cemas: Coba selipkan jarimu ke tanah. Di bawah masih basah?
+Adik: Sedikit. Yang di pinggir sudah pecah-pecah.
+Uni: Kemarin Mak sampai malam menyemai ulang bagian itu. Burung habis mematuki benihnya.
+Adik/bingung: Kalau yang ini rusak, kita semai lagi?
+Uni/cemas: Pakai apa? Kemarin sudah Mak tuang semua isi kaleng benih.
+Adik: Yang kaleng biskuit merah di bawah tempat tidur?
+Uni: Iya. Musim ini, tinggal yang di depan kita.
+Adik: Di petak bawah masih banyak bibit, Ni. Barangkali kita bisa minta sedikit.
+
+[hilir]
+Adik: Ini yang dulu kita bantu angkat dari rumah Pak Jamil.
+Uni: Baca tulisan di ujungnya, Dek.
+Adik: Nur. Jamil. Sari. Kukira semuanya punya Pak Jamil.
+Uni: Beliau yang merawat. Orangnya ada tiga keluarga.
+Adik/bingung: Kenapa nggak ditaruh dekat rumah masing-masing?
+Uni: Di sini dulu airnya paling lancar. Sekali buka saluran, semua kebagian.
+Adik: Lihat, baris yang dekat sini mulai rebah.
+Uni/cemas: Kita tanya Pak Jamil. Siapa tahu beliau punya simpanan benih.
+
+[jamil]
+Jamil/senang: Eh, calon orang rantau! Sudah selesai berkemas?
+Uni: Sebentar lagi, Pak. Kami tadi dari petak bawah. Air belum masuk sama sekali.
+Jamil/berpikir: Semalam Bapak masih sempat menyiram sedikit. Waktu subuh, parit sudah kering.
+Adik: Kalau bibit Mak mati, boleh kami minta benih Bapak?
+Jamil: Duduk sini sebentar, Nak. Kau lihat nampan yang ada nama Bapak?
+Adik: Iya. Yang tengah.
+Jamil: Itulah seluruh bagian Bapak musim ini. Nur dan Sari juga begitu. Kami patungan beli benihnya.
+Jamil: Kalau ketiganya layu, kami harus cari benih lagi. Entah kapan bisa ikut turun menanam.
+Uni/cemas: Maaf, Pak. Kami pikir masih ada yang disimpan.
+Jamil: Tak apa. Di dekat pintu air masih ada bak untuk menyiram bibit. Tadi Mak kalian mau periksa isinya.
+Adik: Kalau begitu kita temui Mak sekarang, Ni.
+Jamil: Bawa sekop Bapak, ya. Titian ke hulu rusak. Ada tali di samping jemuran untuk mengikat bambu pengganti.
+Jamil: Bapak susul lewat jalan selatan sama warga lain. Kami mau pasang jembatan di sana.
+
+[tali]
+Adik: Tali dapat. Sekopnya juga. Kenapa gagangnya pendek sekali?
+Uni/senang: Coba lihat tulisan di gagangnya.
+Adik/kaget: Ada namaku!
+Uni: Dulu kau ngotot mau ikut gotong royong. Pak Jamil yang memendekkan gagangnya.
+Adik: Sekarang sudah kependekan, Ni.
+Uni: Berarti sudah lama sekali kau nggak ikut.
+
+[batang1]
+Adik: Satu batang. Yang tumbuh di sampingnya juga cukup besar, Ni.
+Uni: Pakai yang sudah jatuh saja. Akar rumpun itu yang menahan tanah di pinggir parit.
+
+[batang2]
+Adik: Dua. Yang ini ringan.
+Uni/senang: Ringan karena ujung satunya Uni yang angkat.
+
+[batang3]
+Adik/senang: Tiga! Cukup buat menutup bagian titian yang hilang.
+
+[jembatan]
+Uni: Coba injak ujungnya pelan-pelan. Masih goyang?
+Adik: Sudah kuat. Sini sekopnya, aku duluan.
+Uni/cemas: Dek, tunggu! Tadi Mak bilang apa?
+Adik: Jangan dekat tebing. Kita lihat dari ujung saluran saja.
+
+[longsor]
+Adik/kaget: Ni, pohon yang kemarin di atas itu sekarang di tengah parit!
+Uni: Sampai ke belokan sana tertutup tanah semua.
+Adik: Kalau kita angkat batangnya, bisa lewat airnya?
+Uni/cemas: Lihat bekas retakan di atas. Tanahnya masih turun sedikit-sedikit.
+Mak/serius: Dek! Uni! Ke sini saja. Lewat jalan di samping bambu.
+
+[mak]
+Mak/senang: Nah, sekopnya sampai. Terima kasih, Nak.
+Uni: Mak, berapa lama lagi sampai airnya masuk?
+Mak: Paling cepat besok pagi. Kami gali parit memutar di tanah yang aman. Nanti tepinya ditanami rumput supaya tanahnya tak hanyut.
+Adik: Pak Jamil bilang ada bak kecil dekat pintu air.
+Mak: Mak sudah ukur tadi. Tinggal enam gayung. Pas satu ember kalian.
+Uni: Kalau begitu Uni siram bibit kita dulu. Sore begini daunnya sudah menggulung.
+Adik/bingung: Sebentar, Ni. Petak bawah dapat berapa?
+Mak/cemas: Kalau disiram sampai ke akar, satu tempat perlu enam gayung. Baik punya kita maupun yang di bawah.
+Adik: Kalau masing-masing tiga?
+Mak: Tadi Mak coba di sudut sana. Permukaannya basah, tapi di bawah masih kering. Coba pegang.
+Adik/sedih: Iya. Tanahnya lepas semua.
+Uni: Bisa kita ambil dari sumur kampung?
+Mak: Yang tersisa di sumur sudah dibagi buat minum dan masak. Sampai besok, cuma air di bak itu yang bisa kita pakai.
+Mak: Mak belum lihat petak bawah. Kalian sudah lihat dua-duanya. Mak percaya kalian bisa putuskan bersama.
+Uni/cemas: Mak tahu, kan, isi kaleng merah itu sudah habis?
+Mak/serius: Tahu, Nak. Mak sendiri yang menghabiskannya.
+Mak: Jembatan selatan sudah terpasang. Pulang lewat sana. Mak lanjut bekerja dulu.
+
+[temu]
+Uni: Uni duluan ke bak. Biar Uni yang ambil airnya.
+Adik: Ada ranting besar di tikungan. Kalau lewat tanah becek, hati-hati, Ni.
+Uni: Tolong singkirkan kalau bisa. Bawa ember lewat jalan memutar bisa tumpah separuh.
+
+[ranting]
+Adik: Sudah bisa lewat, Ni! Kayu yang lurus ini kusimpan buat pagar.
+
+[pintu]
+Adik: Satu… dua… tiga… empat… lima…
+Uni: Miringkan baknya sedikit. Nah, enam.
+Adik/sedih: Sampai kelihatan dasarnya.
+Uni: Biar Uni bawa ke petak Mak. Kau ambilkan daun lebar buat naungi bibit di bawah.
+Adik: Tapi, Ni…
+Uni/cemas: Dek, ayo. Sudah sore.
+
+[simpang]
+Adik: Ni! Berhenti dulu.
+Uni: Kenapa? Pegangannya lepas?
+Adik: Kita baru lewat nampan Pak Jamil.
+Uni/cemas: Uni lihat.
+Adik: Terus kenapa Uni jalan terus?
+Uni: Karena besok Uni naik bus, Dek. Kalau benih Mak mati, kau sama Mak yang harus cari gantinya.
+Uni/sedih: Uni bahkan belum terima gaji pertama. Kalau Mak butuh uang buat beli benih, apa yang bisa Uni kirim?
+
+[jawab1]
+Adik: Di nampan itu ada tiga nama, Ni. Tadi aku tanya apa kita boleh minta sedikit.
+Uni: Uni dengar.
+Adik: Pak Jamil sampai suruh aku duduk dulu. Dia nggak enak bilang kalau dia juga nggak punya sisa.
+Uni/cemas: Terus nanti kalau Mak yang harus minta, siapa yang bisa kasih?
+Adik: Aku nggak tahu. Aku takut juga, Ni.
+
+[jawab2]
+Adik/sedih: Sebenarnya tadi aku senang waktu Mak bilang airnya baru masuk besok.
+Uni/cemas: Kenapa?
+Adik: Kupikir kalau sawah kita kering, mungkin Uni nggak jadi pergi.
+Uni: Dek…
+Adik: Tapi tadi lihat nama-nama di nampan, aku malu. Tiga keluarga nunggu air. Aku malah mikir soal bus.
+Uni/sedih: Dari tadi Uni juga mikir soal bus itu. Takut sekali rasanya pergi waktu di rumah begini.
+
+[angkat]
+Uni/cemas: Kalau kita balik sekarang, bibit Mak bagaimana, Dek?
+Adik: Kita teduhkan dulu. Aku tahu itu belum tentu cukup.
+Adik: Tapi kalau tiga nampan itu mati, Pak Jamil juga nggak punya bibit sendiri buat ditanam, Ni.
+Adik: Besok aku ikut Mak gali parit sampai airnya masuk. Kalau bibit kita rusak, aku juga ikut cari gantinya.
+Uni: Kau yakin bisa bangun sepagi itu?
+Adik: Bangunkan aku sebelum Uni pergi. Janji?
+Uni: Janji.
+Adik: Biar aku yang bawa ke petak bawah, Ni. Kasih sini embernya.
+Uni: Pegang sebelah sini.
+Adik: Ni, tangannya kok nggak dilepas?
+Uni/sedih: Berat kalau kau bawa sendiri.
+
+[siram]
+Adik: Baris terakhir sudah. Isi embernya habis, Ni.
+Uni: Angkat ujung nampan itu sebentar. Sudah merembes sampai bawah?
+Adik/senang: Sudah. Ketiganya basah sampai akar.
+Uni: Ayo pulang lewat petak Mak.
+
+[kering]
+Adik/sedih: Ni, yang di pinggir sudah rebah.
+Uni: Iya.
+Adik: Kalau besok nggak bangun lagi gimana?
+Uni: Besok kita lihat. Sekarang bantu Uni pasang daun pisang di atasnya. Biar teduh sedikit.
+Adik: Nanti Mak tanya, siapa yang bilang?
+Uni: Kita bilang berdua.
+
+[pulang]
+Mak: Kok embernya ditaruh jauh sekali di bawah tangga?
+Adik: Mak… airnya kami bawa ke petak bersama. Yang punya kita cuma kami tutupi daun.
+Uni/cemas: Kami sudah lihat waktu pulang. Beberapa batang di pinggir sudah rebah.
+Mak: Sini, duduk dulu. Kalian sudah makan?
+Adik: Mak marah?
+Mak/cemas: Mak sedih. Yang di pinggir itu Mak semai dua kali, ingat?
+Adik: Iya.
+Mak: Tapi kalau kalian bawa airnya ke sini, malam ini Pak Jamil yang duduk memikirkan tiga nampan itu.
+Mak: Besok kita kerjakan yang masih bisa kita kerjakan. Sekarang makan dulu. Uni masih harus berkemas.
+
+[bekal]
+Uni/senang: Pantas berat tasnya. Ada mangga diselipkan di antara baju.
+Adik: Jangan dimakan di bus. Nanti bajunya kena.
+
+[selip]
+Adik: Ni, kalau sudah sampai baru buka lipatan baju paling atas, ya.
+Uni/senang: Kenapa? Kau lipat sekali lagi?
+
+[pamit]
+Uni: Dek. Bangun. Sudah hampir jam enam.
+Adik: Sebentar lagi…
+Uni/senang: Katanya mau ikut Mak ke hulu.
+Adik/kaget: Busnya sudah datang?
+Uni: Belum. Masih sempat duduk di tangga sebentar.
+Adik: Kemarin aku sengaja lama melipat baju Uni.
+Uni: Uni tahu.
+Adik: Kok tahu?
+Uni/senang: Uni juga sengaja bongkar tasnya dua kali.
+
+[pagi]
+Uni: Itu busnya. Dek, tangannya!
+Adik: Yang pakai gelang, kan? Kelihatan?
+Uni/senang: Kelihatan! Jaga Mak, ya!
+Adik/sedih: Hati-hati, Ni!
+
+[gotong]
+Mak: Sudah berangkat?
+Adik: Sudah. Dia duduk dekat jendela. Sampai belokan tangannya masih keluar.
+Jamil/senang: Nah, ini dia yang punya sekop. Kemarin kami pakai bergantian.
+Adik: Petak bawah gimana, Pak?
+Jamil: Masih tegak ketiganya. Terima kasih, Nak. Sekarang giliran kami bantu bibit Mak.
+Mak: Parit baru tinggal disambung ke bak. Ikuti patok yang ditancapkan warga, ya.
+
+[parit]
+Adik/senang: Mak! Airnya sudah lewat belokan!
+Mak: Bagus. Biar Mak sama Pak Jamil yang kuatkan tepinya. Kau turun, buka pintu air di bawah.
+Jamil: Nanti kami susul bawa rumput untuk ditanam di sisi parit.
+
+[mengalir]
+Adik: Sudah mengalir. Dari sini kedengarannya deras sekali.
+Adik: Kalau Uni di sini, pasti sudah diajaknya pulang.
+Adik/senang: Cek sampai ke ujung dulu, ah.
+
+[hilir_pagi]
+Adik: Nur, Jamil, Sari. Semuanya sudah kena air.
+Adik: Tinggal punya Mak.
+
+[tamat]
+Adik: Mak, yang di pinggir masih rebah.
+Mak: Yang itu kita cabut nanti. Coba angkat daun pisangnya. Lihat yang di tengah.
+Adik/senang: Ada yang tegak lagi!
+Mak/senang: Masih cukup untuk ditanam. Nanti kita atur jaraknya sama Pak Jamil.
+Adik: Mak, besok bangunkan aku lagi, ya.
+Mak: Mau ikut ke sawah?
+Adik: Iya. Ada yang harus aku ceritakan ke Uni.
+
+[kabar]
+Adik: Nanti kalau Uni menelepon, aku mau dia dengar suara airnya dulu.
+
+[balasan]
+Uni/senang: Dek, suratmu ketemu waktu Uni mau pakai baju kerja. Untung kau bilang, kalau tidak ikut tercuci.
+Uni: Tadi pagi Uni bangun jam lima. Tangan Uni sudah mau mengguncang kasur sebelah.
+Uni/sedih: Baru ingat kau jauh di rumah. Besok kalau ke sawah, ceritakan bibit kita, ya.
+
+[foto]
+Adik/bingung: Di foto ini kenapa semua bibitku miring ke kiri?
+Uni/senang: Karena sibuk lihat punya Uni di sebelah kiri.
+
+[foto_pagi]
+Adik: Dulu kami lomba menanam padi. Baris punyaku selalu miring ke arah Uni.
+
+[surat]
+Adik: “Ni, besok aku coba bangun sendiri. Kalau Uni kangen rumah, tanya saja airnya sudah sampai mana.”
+Adik/senang: Aku selipkan di baju paling atas.
+
+[mangga]
+Adik: Yang ini harum sekali. Cocok buat bekal Uni di jalan.
+
+[kucing]
+Adik/senang: Belang! Rupanya kau sembunyi di sini. Ayo pulang ke Pak Jamil.
+
+[kembali]
+Jamil/senang: Belang, baru sehari kau hilang, tikus sudah berani masuk dapur!
+
+[pagar]
+Adik/senang: Pas! Sekarang pagar ini kuat lagi.
+
+[awal_jamil]
+Jamil: Dari sawah, Nak? Kalau lewat petak bawah, tolong tengok nampan bertuliskan nama Bapak.
+
+[terima]
+Jamil: Terima kasih, Nak. Bapak akan ikut Mak pagi-pagi. Jangan pikul semuanya sendirian.

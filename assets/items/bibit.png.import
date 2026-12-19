@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpabw5quyh6uh"
-path="res://.godot/imported/idle.png-e07b6ad4f19fcb38c09a2aa7105cc8b2.ctex"
+uid="uid://bnsgrrso5but4"
+path="res://.godot/imported/bibit.png-c2715b724aab235d80079a22da3be6d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/actors/adik/idle.png"
-dest_files=["res://.godot/imported/idle.png-e07b6ad4f19fcb38c09a2aa7105cc8b2.ctex"]
+source_file="res://assets/items/bibit.png"
+dest_files=["res://.godot/imported/bibit.png-c2715b724aab235d80079a22da3be6d2.ctex"]
 
 [params]
 
