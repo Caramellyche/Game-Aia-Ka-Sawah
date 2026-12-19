@@ -35,12 +35,14 @@ func _process(delta: float) -> void:
 	arah.y = int(Input.is_key_pressed(KEY_S)) - int(Input.is_key_pressed(KEY_W))
 	var cepat := 91.0 if Input.is_key_pressed(KEY_SHIFT) else 55.0
 	var tujuan := adik.position + arah.normalized() * cepat * delta
+	if di_rumah and Rect2(16, 94, 64, 66).has_point(tujuan):
+		tujuan = adik.position
 	if di_rumah:
 		adik.position = tujuan.clamp(Vector2(20, 74), Vector2(300, 168))
 	else:
 		adik.position = tujuan.clamp(Vector2(16, 20), Vector2(944, 588))
 		kamera.position = adik.position.clamp(Vector2(240, 152), Vector2(720, 456))
-	# ANIMASI
+	gerakkan_kaki(arah, delta)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not (event is InputEventKey):
@@ -59,3 +61,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		pindah(true)
 	else:
 		pesan.text = "Dekati tas atau pintu, lalu tekan E."
+
+var waktu_pose := 0.0
+var wajah := 0
+
+func gerakkan_kaki(arah: Vector2, delta: float) -> void:
+	var jalan := arah != Vector2.ZERO
+	if arah.x != 0:
+		wajah = 1 if arah.x > 0 else 3
+	elif arah.y != 0:
+		wajah = 0 if arah.y > 0 else 2
+	var kolom := 6 if jalan else 4
+	if adik.hframes != kolom:
+		waktu_pose = 0.0
+		adik.frame = 0
+		if jalan:
+			adik.texture = preload("res://assets/actors/adik/walk.png")
+		else:
+			adik.texture = preload("res://assets/actors/adik/idle.png")
+		adik.hframes = kolom
+	waktu_pose += delta
+	var fps := 9.0 if jalan else 3.0
+	adik.frame_coords = Vector2i(int(waktu_pose * fps) % kolom, wajah)
