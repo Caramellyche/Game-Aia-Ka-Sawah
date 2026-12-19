@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm4r8vlhin7vo"
-path="res://.godot/imported/tas.png-0412bce78c53bd89fb53c164f09b42ad.ctex"
+uid="uid://bpoxi34a5tf7w"
+path="res://.godot/imported/room.png-9d7799204192829a190952041dfeac08.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/actors/adik/tas.png"
-dest_files=["res://.godot/imported/tas.png-0412bce78c53bd89fb53c164f09b42ad.ctex"]
+source_file="res://assets/map/room.png"
+dest_files=["res://.godot/imported/room.png-9d7799204192829a190952041dfeac08.ctex"]
 
 [params]
 
