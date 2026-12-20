@@ -67,10 +67,9 @@ var wajah := 0
 
 func gerakkan_kaki(arah: Vector2, delta: float) -> void:
 	var jalan := arah != Vector2.ZERO
-	if arah.x != 0:
-		wajah = 1 if arah.x > 0 else 3
-	elif arah.y != 0:
-		wajah = 0 if arah.y > 0 else 2
+	if jalan:
+		var octants := [1, 4, 0, 7, 3, 6, 2, 5]
+		wajah = octants[posmod(roundi(arah.angle() / (PI / 4.0)), 8)]
 	var kolom := 6 if jalan else 4
 	if adik.hframes != kolom:
 		waktu_pose = 0.0
@@ -80,6 +79,7 @@ func gerakkan_kaki(arah: Vector2, delta: float) -> void:
 		else:
 			adik.texture = preload("res://assets/actors/adik/idle.png")
 		adik.hframes = kolom
+	adik.vframes = 8
 	waktu_pose += delta
 	var fps := 9.0 if jalan else 3.0
 	adik.frame_coords = Vector2i(int(waktu_pose * fps) % kolom, wajah)
