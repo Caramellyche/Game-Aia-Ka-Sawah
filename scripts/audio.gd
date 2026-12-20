@@ -16,6 +16,8 @@ const LEVELS_DB = {
 	"langkah": -4, "kayu": -4, "tuang": -4, "blip": -7, "selesai": -8,
 	"tetes": -3, "ciprat": -9, "goyang": -6, "ciduk": -8, "gayung": -8,
 	"ketuk": -7, "cangkul": -6, "anyaman": -15,
+	"teka_teki": -6, "penutup": -7,
+	"jangkrik": -16, "bus": -9, "berangkat": -10,
 	"isak": -6,
 }
 
@@ -43,7 +45,8 @@ func _ready():
 			sound.stream = preload("res://assets/audio/voices/isak.ogg")
 			sound.bus = "Karakter"
 		else:
-			sound.stream = load("res://assets/audio/" + id + ".wav")
+			var extension = ".ogg" if id in ["teka_teki", "penutup", "jangkrik", "bus", "berangkat"] else ".wav"
+			sound.stream = load("res://assets/audio/" + id + extension)
 			sound.bus = "Karakter" if id == "blip" else "Efek"
 		sound.volume_db = LEVELS_DB.get(id, -80)
 		add_child(sound)
@@ -106,8 +109,8 @@ func select_music(story):
 	if story.done("tamat"):next = "kaba"
 	elif story.done("mengalir"):next = "malir"
 	elif story.done("pagi"):
-		# Leave the bus farewell unscored until close_text selects the next cue.
-		if not story.talk.is_empty() and story.talk[0] == story.scenes.pagi[0]:
+		# Leave the farewell unscored until the bus is gone.
+		if not story.talk.is_empty() and (story.talk[0] in story.scenes.restu or story.talk[0] in story.scenes.pagi):
 			next = ""
 	elif story.done("pulang"):next = "pamit"
 	elif not story.done("keluar"):next = "ranah"
@@ -119,9 +122,14 @@ func select_music(story):
 		sounds[melody].volume_db = -80
 		play(melody)
 
-func mix_music(delta: float, story):
+func night(active:bool):
+	if active and not quiet:
+		if not sounds.jangkrik.playing:play("jangkrik")
+	elif sounds.jangkrik.playing:sounds.jangkrik.stop()
+
+func mix_music(delta: float, story, by_water:=false):
 	if quiet:return
-	var target := db_to_linear(-4.0)
+	var target := db_to_linear(-18.0 if by_water else -4.0)
 	if not story.talk.is_empty():
 		target = db_to_linear(-10.0)
 		if sounds.isak.playing:

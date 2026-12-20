@@ -10,7 +10,7 @@ func run():
 	game.audio.settings_path=settings
 	root.add_child(game)
 	game.set_process(false)
-	for id in TRACKS + ["blip", "tetes", "ciprat", "goyang", "ciduk", "gayung"]:
+	for id in TRACKS + ["blip", "tetes", "ciprat", "goyang", "ciduk", "gayung", "teka_teki", "penutup"]:
 		check(game.sounds.has(id) and game.sounds[id].stream != null, "loaded audio: "+id)
 	if not errors:
 		check_music()
@@ -21,6 +21,7 @@ func run():
 		if game.sounds.has("selesai"):
 			check_quest_audio()
 		else:check(false,"quest chime loaded")
+		check_ending_audio()
 		check_restart()
 	for sound in game.sounds.values():sound.stop()
 	# Allow the mixer to retire the rapid sequence of plays and stops.
@@ -67,18 +68,25 @@ func check_music():
 	game._process(1.5)
 	check(game.sounds.jalan.playing and not game.sounds.karing.playing, "resume current scene only")
 	for pair in [["pulang","pamit"], ["pagi","jalan"], ["mengalir","malir"], ["tamat","kaba"]]:
-		q.flags[pair[0]]=true
 		if pair[0]=="pagi":
-			q.tell("pagi")
-			game.refresh()
+			for task in MAIN_TASKS:
+				if task=="pagi":break
+				q.flags[task]=true
+			game.set_area(true)
+			game.interact("keluar")
 			game._process(2)
 			check(not game.sounds.pamit.playing and not game.sounds.jalan.playing, "pause for Uni's departure")
-			for line in q.scenes.pagi:
+			for line in q.scenes.restu+q.scenes.pagi:
 				if game.reveal<line[1].length():press(KEY_SPACE)
 				press(KEY_SPACE)
 				if not q.talk.is_empty():
 					check(not game.sounds.jalan.playing,"keep the goodbye quiet")
-			check(q.talk.is_empty() and game.sounds.jalan.playing, "music returns after farewell")
+			check(q.talk.is_empty() and not game.sounds.jalan.playing,"music waits for the bus")
+			game._process(2.1)
+			check(not game.sounds.jalan.playing,"music stays quiet through the salim")
+			game._process(6.5)
+			check(game.sounds.jalan.playing, "music returns after farewell")
+		else:q.flags[pair[0]]=true
 		game.refresh()
 		game._process(3.0)
 		for id in TRACKS:
@@ -244,11 +252,12 @@ func check_water():
 	game.step_timer=0
 	game.walk(0.04,Vector2.DOWN,false)
 	check(s.ciprat.playing, "wet steps match splashes")
+	s.ciprat.stop()
 	game.panel="water"
 	press(KEY_S)
 	check(not s.ciduk.playing, "no scoop from empty tray")
 	press(KEY_W)
-	check(s.gayung.playing, "water into tray")
+	check(s.gayung.playing and s.ciprat.playing, "scoop and splash together")
 	press(KEY_S)
 	check(s.ciduk.playing, "water back into bucket")
 	for i in 6:press(KEY_W)
@@ -276,11 +285,14 @@ func check_quest_audio():
 	game.start()
 	game.close_text()
 	var chime=game.sounds.selesai
+	var accent=game.sounds.teka_teki
+	check_cue(accent,1.0)
 	game.interact("keluar")
 	check(not chime.playing, "no chime when the bag is not packed")
 	game.close_text()
 	game.interact("tas")
 	check(chime.playing, "regular objective has completion feedback")
+	check(not accent.playing,"packing the bag keeps the ordinary quest sound")
 	game.close_text()
 	game.interact("keluar")
 	game.close_text()
@@ -291,14 +303,67 @@ func check_quest_audio():
 	board_state.cursor=11
 	board_state.trace()
 	check(not board_state.connected() and not chime.playing, "incomplete puzzle is quiet")
+	check(not accent.playing,"unfinished board has no puzzle accent")
 	press(KEY_SPACE)
 	check(board_state.connected() and chime.playing,"puzzle chime on last turn")
+	check(accent.playing,"talempong on last tile")
+	accent.stop()
 	press(KEY_E)
 	press(KEY_ESCAPE)
 	check(board_state.connected() and game.panel=="channels","solved board is locked")
 	chime.stop()
 	game._process(0.81)
 	check(game.story.done("bibit") and not chime.playing, "single chime for puzzle completion")
+	check(not accent.playing,"board auto-close cannot replay the effect")
+	game.close_text()
+	game.panel="water"
+	game.scoops=[1,3,0]
+	game.tray_index=2
+	press(KEY_W)
+	check(not accent.playing,"five scoops are not enough")
+	press(KEY_W)
+	check(accent.playing,"talempong on correct allocation")
+	press(KEY_V)
+	check(not accent.playing,"mute stops the puzzle accent")
+	press(KEY_V)
+
+func check_cue(cue,seconds):
+	check(cue.bus=="Efek" and cue.stream is AudioStreamOggVorbis and not cue.stream.loop,"one-shot OGG: "+cue.stream.resource_path)
+	check(absf(cue.stream.get_length()-seconds)<0.15,"duration: "+cue.stream.resource_path)
+
+func check_ending_audio():
+	var s=game.sounds
+	check_cue(s.penutup,4.0)
+	for letter in [false,true]:
+		game.start()
+		game.close_text()
+		q=game.story
+		for task in MAIN_TASKS:
+			if task=="tamat":break
+			q.flags[task]=true
+		if letter:q.flags.surat=true
+		game.set_area(false)
+		game.interact("bibit")
+		for i in 30:
+			if q.talk.is_empty():break
+			check(not s.penutup.playing,"no ending effect during dialogue")
+			if game.panel=="daun":
+				game._process(0.3)
+				press(KEY_E)
+				game._process(1.7)
+				continue
+			press(KEY_SPACE)
+		check(game.panel=="sawah" and not s.penutup.playing,"no chime over the final shot")
+		game._process(5.0)
+		game._process(0.3)
+		check(s.air.playing and s.air.volume_db>0 and s.kaba.volume_db<-15,"water stands out as the camera follows it")
+		game._process(3.2)
+		check(game.panel=="end" and s.penutup.playing and s.kaba.playing,"ending cue over intact music, letter="+str(letter))
+		press(KEY_V)
+		press(KEY_V)
+		game._process(0.1)
+		game.close_text()
+		check(not s.penutup.playing,"ending never repeats on mute toggle or redraw")
 
 func check_restart():
 	press(KEY_V)

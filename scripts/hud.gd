@@ -7,12 +7,29 @@ const WOOD=Color("502b31")
 const MINT=Color("a5efb5")
 const MUTED=Color("e1b68c")
 const PIXEL_FONT = preload("res://assets/fonts/PixelifySans.ttf")
+const TITLE_ART = preload("res://assets/fonts/aia_ka_sawah.png")
 const DIALOGUE_WIDTH := 650.0
 const DIALOGUE_SIZE := 20
 const SUBTITLE_SIZE := 18
 var game
 var font: Font = PIXEL_FONT
 var textures={}
+var fade_frame: ImageTexture
+var fade_start := 0.0
+var waking := false
+
+func begin_fade(morning := false):
+	if DisplayServer.get_name()=="headless":return
+	# Keep the last rendered frame while the game changes areas normally.
+	fade_frame=ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	fade_start=game.time
+	waking=morning
+
+func reveal_now():
+	if fade_frame==null:return
+	# A manual reveal must not be concealed behind the previous room.
+	if waking:fade_start=minf(fade_start,game.time-0.301)
+	else:fade_frame=null
 
 func rect(x,y,w,h,c):
 	draw_rect(Rect2(x,y,w,h),c)
@@ -49,7 +66,7 @@ func stamp(x,y):
 		if j%2==0:diamond(x+j*17,y,3,WOOD)
 
 func screen(pos):
-	return (pos-game.camera.position)*2+Vector2(480,304)
+	return (pos-game.camera.position)*game.camera.zoom+Vector2(480,304)
 
 func nav():
 	var q=game.story
@@ -134,7 +151,7 @@ func channels(board):
 	panel(54,49,852,510)
 	var stage=board.stage
 	var info=board.BOARDS[stage]
-	var flowing=[MINT,AMBER,Color("ee9753"),Color("61dbeb")][stage]
+	var flowing=MINT if stage==0 else Color("61dbeb")
 	text(board.TITLES[stage],95,108,28,AMBER)
 	if not game.finishing_puzzle():text("Esc   Simpan & kembali",665,104,16,MUTED)
 	rect(95,131,770,2,WOOD)
@@ -154,14 +171,14 @@ func channels(board):
 		if active:diamond(p.x-26,p.y-26,5,PAPER)
 	var start=219+floori(info[0]/4.0)*80
 	var ending=219+floori(info[1]/4.0)*80
-	mid("TALI" if stage==1 else "HULU",113,start-14,14,flowing)
+	mid("HULU",113,start-14,14,flowing)
 	draw_line(Vector2(92,start),Vector2(154,start),flowing,12)
-	mid(board.EXITS[stage],519,ending-14,14,PAPER)
+	mid("BIBIT",519,ending-14,14,PAPER)
 	draw_line(Vector2(472,ending),Vector2(541,ending),flowing if board.connected() else MUTED,12)
-	text("Catatan Mak" if stage>=2 else "Catatan Uni",584,197,20,AMBER)
+	text("Catatan Mak" if stage==1 else "Catatan Uni",584,197,20,AMBER)
 	para(board.NOTES[stage],584,235,273,17)
-	para("Putar keping dari kiri. Ikuti warna yang menyala. Tidak semua keping harus dipakai." if stage<3 else "Keempat lajur harus terisi. Mulai dan akhiri di baris atas.",584,340,270,16,MUTED)
-	var status="Tersambung!" if board.connected() else "Terhubung: %d%s"%[board.wet.size()," / 12" if stage==3 else " keping"]
+	para("Putar keping dari kiri. Ikuti warna yang menyala. Tidak semua keping harus dipakai." if stage==0 else "Keempat lajur harus terisi. Mulai dan akhiri di baris atas.",584,340,270,16,MUTED)
+	var status="Tersambung!" if board.connected() else "Terhubung: %d%s"%[board.wet.size()," / 12" if stage==1 else " keping"]
 	mid(status,315,464,17,MINT)
 	rect(95,484,770,2,WOOD)
 	if game.finishing_puzzle():mid("Quest selesai!",480,523,22,AMBER)
@@ -183,15 +200,15 @@ func water():
 		rect(x,188,226,214,AMBER if game.tray_index==i else WOOD)
 		rect(x+4,192,218,206,INK)
 		mid(game.NAMES[i],x+113,225,21,PAPER)
-		for row in 3:
-			var dry=not solved and row<game.NEED[i]
-			var y=244+row*29
-			rect(x+20,y,186,24,Color("985833") if dry else Color("266458"))
-			for seed in 5:pic("items/bibit",x+23+seed*20,y+1,22)
-			text("Kering" if dry else "Lembap",x+132,y+17,13)
-		mid("%d gayung"%game.scoops[i],x+113,376,19,AMBER if game.tray_index==i else PAPER)
-	var hint="Satu gayung per baris kering. Bibit akan tersiram otomatis."
-	if rest==0:hint="Cek lagi pembagiannya. Tekan S untuk mengambil kembali satu gayung."
+		for row in 3:game.nursery.draw_row(self,game,i,row,x+20,244+row*29)
+		var count=game.scoops[i]
+		var excess=count>game.NEED[i]
+		var label="%d gayung"%count
+		if excess:label+=" • Berlebih"
+		mid(label,x+113,376,17,Color("ff9874") if excess else (AMBER if game.tray_index==i else PAPER))
+	var hint="Tuang satu gayung untuk setiap baris yang kering."
+	if rest==0 or game.scoops[game.tray_index]>game.NEED[game.tray_index]:
+		hint="Pilih nampan berlebih. Tekan S untuk mengambil kembali satu gayung."
 	if solved:hint="Pembagian air sudah tepat!"
 	mid(hint,480,448,17,MINT)
 	rect(123,472,713,2,WOOD)
@@ -207,7 +224,7 @@ func dialogue(line: Array) -> void:
 		subtitle_height = ceili(PIXEL_FONT.get_multiline_string_size(subtitle, HORIZONTAL_ALIGNMENT_LEFT, DIALOGUE_WIDTH, SUBTITLE_SIZE).y)
 	var gap := 24 if subtitle_height > 0 else 0
 	var height := maxi(180, 108 + body_height + gap + subtitle_height)
-	var top := 24 if screen(game.player.position).y > 394 else 588 - height
+	var top := 24 if screen(game.player.position).y > 394 and game.film.gift<0 else 588 - height
 	panel(44, top, 872, height)
 
 	var portrait_top := top + floori((height - 126) * 0.5)
@@ -265,21 +282,83 @@ func pause_menu():
 
 func _draw():
 	if game==null:return
+	if fade_frame==null:
+		draw_hud()
+		return
+	var age:float=game.time-fade_start
+	var out_time:=0.3 if waking else 0.2
+	var in_start:=0.5 if waking else 0.2
+	var duration:=1.2 if waking else 0.2
+	if (waking and not game.waking_up()) or age>=in_start+duration:
+		fade_frame=null
+		draw_hud()
+	elif age<out_time:
+		draw_texture(fade_frame,Vector2.ZERO)
+		rect(0,0,960,608,Color(0,0,0,smoothstep(0.0,out_time,age)))
+	else:
+		if not waking:draw_hud()
+		else:atmosphere()
+		rect(0,0,960,608,Color(0,0,0,1.0-smoothstep(in_start,in_start+duration,age)))
+		if waking:dialogue(game.story.talk[0])
+
+func atmosphere():
+	var phase=game.daylight()
+	var t=game.time
+	if phase=="sore":
+		rect(0,0,960,608,Color(0.94,0.32,0.10,0.21*game.sunset))
+		for i in 9:
+			var x=fmod(127*i+t*5,954)
+			rect(x,280+sin(i+t*0.8)*100+i*15,3,3,Color(1,0.89,0.5,game.sunset*0.8))
+	elif phase=="malam":
+		rect(0,0,960,608,Color("1c194a87"))
+		if game.inside:
+			for x in [218,422,614]:rect(x,136,114,50,Color("192342a8"))
+			for x in [377,579]:
+				for i in 9:
+					draw_circle(Vector2(x,207),110-i*10+sin(t*4)*2,Color("ffa02a0b"))
+				rect(x-2,124,4,62,INK)
+				rect(x-13,181,26,32,INK)
+				rect(x-10,185,20,24,Color("ff8335"))
+				rect(x-7,187,14,20,AMBER)
+				rect(x-3,188,6,16,PAPER)
+		else:
+			for i in 23:
+				var at=screen(Vector2(60+i*179%865+sin(t+i)*9,68+i*71%488+cos(t+i*5)*5))
+				draw_circle(at,3,Color(1,0.94,0.46,0.5+0.45*sin(i+t*2)))
+	elif phase=="subuh":
+		rect(0,0,960,608,Color("445fa742"))
+		if game.inside:
+			for x in [218,422,614]:
+				rect(x,136,114,50,Color("a9e1ff55"))
+				draw_colored_polygon(PackedVector2Array([Vector2(x,185),Vector2(x+114,185),Vector2(x+159,353),Vector2(x+18,353)]),Color("bfeaff19"))
+		else:
+			for i in 4:rect(0,52+i*123+round(6*sin(i+t*0.3)),960,42,Color("fff4e509"))
+
+func draw_hud():
 	var q=game.story
 	var mode=game.panel
 	if mode=="title":
 		rect(0,0,960,608,Color("131b293a"))
 		panel(200,45,560,205)
 		stamp(480,79)
-		draw_string(PIXEL_FONT, Vector2(200, 155), "AIA KA SAWAH", HORIZONTAL_ALIGNMENT_CENTER, 560, 48, AMBER)
+		# AIA KA SAWAH: custom pixel lettering, doubled without fractional scaling.
+		draw_texture_rect(TITLE_ART,Rect2(216,88,528,84),false)
 		draw_string(PIXEL_FONT, Vector2(200, 197), "Satu Ember Terakhir", HORIZONTAL_ALIGNMENT_CENTER, 560, 24, PAPER)
 		panel(307,465,346,68)
 		mid("ENTER     Mulai perjalanan",480,508,19,AMBER)
 		mid("WASD  Jalan    •    E  Interaksi    •    M  Jejak",480,568,16,INK)
 		mid("WASD  Jalan    •    E  Interaksi    •    M  Jejak",480,566,16)
 		return
-	if not game.inside and q.done("mak") and not q.done("pagi"):rect(0,0,960,608,Color("e9673426"))
-	if game.inside and q.done("pulang") and not q.done("pamit"):rect(0,0,960,608,Color("43345742"))
+	atmosphere()
+	if mode=="daun":
+		game.nursery.draw_leaf(self,game)
+		return
+	if mode=="potret":
+		game.film.portrait(self,game)
+		return
+	game.film.draw(self,game)
+	if mode in ["berangkat","sawah"]:return
+	if mode=="end":rect(0,0,960,608,Color.BLACK)
 	if not game.inside and game.player.position.distance_to(game.spot("hilir"))<120 and mode=="":
 		for i in 3:
 			var p=screen(game.trays[i].position)
@@ -298,6 +377,7 @@ func _draw():
 		if q.carrying():help="A   Bawa ke kiri" if not q.done("simpang") else "D   Kembali ke kanan"
 		if k!="" and (not q.carrying() or k==game.current_target()):
 			help="E    "+game.trails.LABELS[k]
+			if k=="pagar" and q.done("pagar"):help="E    Pagar yang sudah diperbaiki"
 			if k=="hilir" and q.task()[0]=="siram":help="E    Bagi air ke tiga nampan"
 		elif game.objective_timer>35:help="Ikuti titik hijau ke tujuan."
 		if game.tip_time>0 and (k=="" or (k=="pintu" and not game.ai.arrived)):help=game.tip
@@ -310,6 +390,7 @@ func _draw():
 		return
 	rect(0,0,960,608,Color("1613209e"))
 	match mode:
+		"titian","gali":preload("res://scripts/work_view.gd").draw_board(self,game)
 		"channels":channels(game.channels)
 		"bag":inventory(q)
 		"journal":journal(q)
@@ -332,4 +413,5 @@ func _draw():
 				mid("“Dek, airnya sudah sampai mana hari ini?”",480,334,20)
 			else:mid("Sore itu, Uni mendengar suara air lewat telepon.",480,310,19)
 			mid("TAMAT    /    5 BAB    /    %d DARI 5 MISI SAMPINGAN    /    %02d:%02d"%[q.bonus_count(),int(game.elapsed/60),int(game.elapsed)%60],480,400,16,MINT)
-			mid("Enter    Kembali ke judul",480,453,16,MUTED)
+			if game.bonus_ready():mid("Enter    Buka foto keluarga",480,453,19,AMBER)
+			else:mid("Enter    Kembali ke judul",480,453,16,MUTED)

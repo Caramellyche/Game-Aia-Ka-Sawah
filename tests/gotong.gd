@@ -65,7 +65,7 @@ func bridge(crew):
 	tick(90)
 	check(before_talk==crew.map(func(w):return w.position),"no crossing while the bridge is broken")
 	advance()
-	board(1)
+	assemble()
 	var crossed=[]
 	var mak_crossed=false
 	for frame in 300:
@@ -117,7 +117,7 @@ func upstream(crew):
 	press(KEY_E)
 	advance()
 	visit("longsor")
-	board(2)
+	excavate()
 	tick(6)
 	check(crew.all(func(w):return w.mode=="cheer"),"workers celebrate when water reaches the bend")
 	tick(90)

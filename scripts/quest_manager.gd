@@ -68,6 +68,7 @@ const ITEMS={
 	"sekop":["Sekop kecil","Titipan Pak Jamil untuk warga yang bekerja bersama Mak di hulu."]
 }
 var flags={}
+var answer=0
 var bag={"tas":1}
 var reward=""
 var talk=[]
@@ -154,6 +155,7 @@ func act(key):
 		"kucing":
 			flags.kucing=true
 			tell("kucing")
+		"rangkiang":tell("rangkiang")
 		"pagar":
 			if done("pagar"):say("Paga lah kokoh baliak. Pas bana kayu tadi.", "Pagar sudah kokoh kembali. Kayu tadi pas sekali.")
 			elif bag.has("kayu"):
@@ -223,6 +225,10 @@ func complete(step):
 		"pamit":
 			if done("mangga"):tell("bekal")
 			if done("surat"):tell("selip")
+			tell("pamit")
+			if answer==1:tell("bangga")
+			return
+		"pagi":tell("restu")
 		"tamat":
 			tell("tamat")
 			tell("balasan" if done("surat") else "kabar")
@@ -231,6 +237,7 @@ func complete(step):
 
 func reply(choice):
 	reward=""
+	answer=choice
 	flags.simpang=true
 	tell("jawab%d"%choice)
 	tell("angkat")

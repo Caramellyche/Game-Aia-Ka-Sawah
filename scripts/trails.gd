@@ -10,7 +10,7 @@ const OUT={
 	"longsor":Vector2i(47,6),"simpang":Vector2i(24,32),"mak":Vector2i(43,13),
 	"temu":Vector2i(38,25),"ranting":Vector2i(43,25),"hilir":Vector2i(33,32),
 	"mangga":Vector2i(8,24),"pagar":Vector2i(30,25),"kucing":Vector2i(13,7),
-	"teras":Vector2i(26,14),"bangku":Vector2i(12,14)
+	"teras":Vector2i(26,14),"bangku":Vector2i(12,14),"rangkiang":Vector2i(34,25)
 }
 const LABELS={
 	"rumah":"Masuk rumah","keluar":"Keluar","tas":"Tas Uni","foto":"Foto keluarga","surat":"Tulis surat",
@@ -18,7 +18,7 @@ const LABELS={
 	"bambu1":"Bambu jatuh","bambu2":"Bambu jatuh","bambu3":"Bambu jatuh","jembatan":"Titian bambu",
 	"longsor":"Parit di hulu","simpang":"Panggil Uni","mak":"Bicara dengan Mak","temu":"Rencana Uni",
 	"ranting":"Angkat ranting","hilir":"Bibit bersama","mangga":"Petik mangga","pagar":"Pagar miring",
-	"kucing":"Si Belang","teras":"Tempayan","bangku":"Duduk"
+	"kucing":"Si Belang","teras":"Tempayan","bangku":"Duduk","rangkiang":"Periksa rangkiang"
 }
 var grid := AStarGrid2D.new()
 var layout = JSON.parse_string(FileAccess.get_file_as_string("res://data/world.json"))
@@ -38,6 +38,7 @@ func update(indoors:bool,story):
 		return
 	for xy in layout.solid:
 		grid.set_point_solid(Vector2i(int(xy[0]),int(xy[1])))
+	grid.set_point_solid(OUT.rangkiang+Vector2i.UP)
 	grid.set_point_solid(Vector2i(37,6),not story.done("jembatan"))
 	grid.set_point_solid(Vector2i(44,19),not story.done("mak"))
 	grid.set_point_solid(Vector2i(44,25),not story.done("ranting"))

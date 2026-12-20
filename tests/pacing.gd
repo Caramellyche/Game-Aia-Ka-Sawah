@@ -4,6 +4,7 @@ extends "res://tests/playthrough.gd"
 var wpm=200
 var dialogue_seconds=0.0
 var puzzle_seconds=0.0
+var film_seconds=0.0
 
 func tick(seconds):
 	while seconds>0.00001:
@@ -20,6 +21,12 @@ func hold(code,down):
 
 func advance():
 	while not q.talk.is_empty():
+		if game.panel=="daun":
+			tick(1.0)
+			press(KEY_E)
+			tick(1.7)
+			puzzle_seconds+=2.7
+			continue
 		var line=q.talk[0][1]
 		var count=line.split(" ",false).size()
 		var duration=maxf(line.length()/35.0,count*60.0/wpm)+0.4
@@ -31,9 +38,14 @@ func advance():
 			check(false,"line never revealed")
 			return
 		press(KEY_SPACE)
+	for i in 100:
+		if game.panel not in ["sawah","berangkat"]:return
+		tick(0.1)
+		film_seconds+=0.1
+	check(false,"cinematic did not return control or show the ending")
 
 func press(code):
-	if game.panel in ["channels","water","reply"]:
+	if game.panel in ["channels","water","reply","titian","gali"]:
 		puzzle_seconds+=0.22
 		tick(0.22)
 	super.press(code)
@@ -63,6 +75,7 @@ func run():
 		lines=0
 		dialogue_seconds=0
 		puzzle_seconds=0
+		film_seconds=0
 		game=load("res://scenes/Main.tscn").instantiate()
 		root.add_child(game)
 		game.set_process(false)
@@ -81,11 +94,13 @@ func run():
 					tick(0.05)
 			press(KEY_E)
 			advance()
-			if game.panel in ["channels","water","reply"]:
+			if game.panel in ["channels","water","reply","titian","gali"]:
 				tick(5.0)
 				puzzle_seconds+=5.0
 				match game.panel:
 					"channels":board(game.channels.stage)
+					"titian":assemble()
+					"gali":excavate()
 					"reply":press(KEY_1)
 					"water":
 						for tray in 3:
@@ -95,7 +110,8 @@ func run():
 				advance()
 			if errors:break
 		check(game.panel=="end" and q.bonus_count()==0,"main story only")
-		print("%d wpm / %d lines / %d words / read %.1fs / boards+choices %.1fs / travel %.1fs / simulated %02d:%02d"%[rate,lines,words,dialogue_seconds,puzzle_seconds,game.elapsed-dialogue_seconds-puzzle_seconds,int(game.elapsed/60),int(game.elapsed)%60])
+		var travel=game.elapsed-dialogue_seconds-puzzle_seconds-film_seconds
+		print("%d wpm / %d lines / %d words / read %.1fs / boards+choices %.1fs / travel %.1fs / film %.1fs / simulated %02d:%02d"%[rate,lines,words,dialogue_seconds,puzzle_seconds,travel,film_seconds,int(game.elapsed/60),int(game.elapsed)%60])
 		game.queue_free()
 		await process_frame
 		if errors:break

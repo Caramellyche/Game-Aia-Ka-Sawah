@@ -11,6 +11,9 @@ Mak: Untuanglah sadonyo salamaik. Tapi tanah longsor tu manimbun banda sawah. Sa
 Mak: Caliak dulu bibit padi kito, yo. Beko susua Mak ka titian batuang. Jan dakek-dakek tabiang. | Tolong lihat dulu bibit padi kita, ya. Nanti susul Mak ke titian bambu. Jangan dekat-dekat tebing.
 Uni: Iyo, Mak. Diak, masuakkanlah baju nan dipagang tu ka tas. | Iya, Mak. Dik, masukkan baju yang kau pegang itu ke tas.
 
+[rangkiang]
+Adik: Rangkiang ko tampek manyimpan padi sasudah panen. Mak salalu manyisiahkan saketek untuak bekal sampai musim panen barikuiknyo. | Rangkiang ini tempat menyimpan padi setelah panen. Mak selalu menyisihkan sebagian untuk bekal sampai musim panen berikutnya.
+
 [foto]
 Adik/bingung: Ni, manga barisan padi adiak di poto ko condong ka kiri sadonyo? | Ni, kenapa semua barisan padi yang kutanam di foto ini condong ke kiri?
 Uni/senang: Iyo lah. Asyik mancaliak punyo Uni di sabalah kiri, sih. | Ya iyalah. Kamu asyik melihat punya Uni di sebelah kiri, sih.
@@ -249,15 +252,25 @@ Uni: Uni tau, Diak. | Uni tahu, Dik.
 Adik: Lah, kok Uni tau? | Lho, kok Uni tahu?
 Uni/senang: Dek Uni pun sangajo mambongka baliak tas tu duo kali. | Karena Uni juga sengaja membongkar tas itu kembali dua kali.
 
+[bangga]
+Uni/senang: Diak, patang tu kau masih ingek jo tigo namo di nampan, padahal hati kau barek juo. Uni bangga jo kau. | Dik, kemarin kamu masih ingat tiga nama di nampan, padahal hatimu juga berat. Uni bangga padamu.
+
+[restu]
+Uni: Mak, otonyo lah datang. Uni pai dulu, yo, Mak. | Mak, busnya sudah datang. Uni berangkat dulu, ya, Mak.
+Mak: Nak, ingek pasan Mak. Di ma bumi dipijak, di sinan langik dijunjuang. | Nak, ingat pesan Mak. Di mana bumi dipijak, di situ langit dijunjung.
+Mak/cemas: Elok-elok di rantau urang, Nak. Jago diri, jago namo baiak keluarga. Hati-hati di jalan, yo. | Baik-baik di perantauan, Nak. Jaga diri, jaga nama baik keluarga. Hati-hati di jalan, ya.
+Uni/sedih: Iyo, Mak. Doakan Uni, yo. Kok lah sampai di Padang, Uni langsuang maagiah kaba. | Iya, Mak. Doakan Uni, ya. Begitu sampai di Padang, Uni langsung memberi kabar.
+Mak/senang: Doa Mak salalu manyaratoi langkah kau, Nak. | Doa Mak selalu menyertai langkahmu, Nak.
+
 [pagi]
-Uni: Tu, otonyo lah datang. Diak, lambai-lambaikan tangannyo! | Itu, busnya sudah datang. Dik, lambaikan tanganmu!
+Uni: Diak, beko kok Uni lah duduak dakek jandelo, lambai-lambaikan tangan, yo. | Dik, nanti kalau Uni sudah duduk dekat jendela, lambaikan tangan, ya.
 Adik: Nan pakai galang ko, kan? Nampak, Ni? | Yang memakai gelang ini, kan? Kelihatan, Ni?
 Uni/senang: Nampak bana! Jago Mak, yo, Diak! | Kelihatan jelas! Jaga Mak, ya, Dik!
 Adik/sedih: Hati-hati di jalan, Ni! | Hati-hati di jalan, Ni!
 
 [gotong]
-Mak: Uni lah barangkek? | Uni sudah berangkat?
-Adik: Lah, Mak. Uni duduak dakek jandelo. Sampai ka balokan tu, Uni masih malambai. | Sudah, Mak. Uni duduk di dekat jendela. Sampai belokan itu, Uni masih melambai.
+Mak: Sampai oto tu hilang dari pandangan, tangan kau masih malambai, Nak. | Sampai bus itu hilang dari pandangan, tanganmu masih melambai, Nak.
+Adik: Tangan Mak juo, kan? | Tangan Mak juga, kan?
 Jamil/senang: Eh, lah datang nan punyo sekop! Patang kami pakai sekop ko baganti-ganti, Nak. | Eh, sudah datang yang punya sekop! Kemarin kami pakai sekop ini bergantian, Nak.
 Adik: Pak, baa kabanyo bibit di petak bawah? | Pak, bagaimana kabar bibit di petak bawah?
 Jamil: Katigo-tigo nampan tu bibitnyo masih tagak. Tarimo kasih, Nak. Kini giliran kami mambantu sawah Mak. | Bibit di ketiga nampan itu masih tegak. Terima kasih, Nak. Sekarang giliran kami membantu sawah Mak.

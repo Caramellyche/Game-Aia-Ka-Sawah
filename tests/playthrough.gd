@@ -35,7 +35,19 @@ func press(code):
 
 func advance():
 	for i in 60:
+		if game.panel=="daun":
+			game._process(0.3)
+			press(KEY_E)
+			game._process(1.8)
+			continue
 		if q.talk.is_empty():
+			if game.panel=="berangkat":
+				check(game.film.waving and game.film.answered,"both waves even if reading fast")
+				press(KEY_E)
+				check(game.panel=="berangkat","no premature return indoors")
+				for frame in 330:
+					if not game.film.departing:break
+					game._process(1.0/30)
 			check_journal_progress()
 			return
 		var t=q.talk[0]
@@ -94,7 +106,7 @@ func repair_with_mak(start_at_mak:bool):
 		"the family talks before the bridge puzzle")
 	check(not q.done("jembatan") and not game.extras.bridge.visible,"dialogue cannot repair the bridge")
 	advance()
-	board(1)
+	assemble()
 	check(game.mak.position==waiting and game.extras.bridge.visible,"Mak waits for the repair and dialogue")
 	var crossed=false
 	for i in 240:
@@ -120,37 +132,26 @@ func repair_with_mak(start_at_mak:bool):
 func farewell(skip:bool):
 	visit("keluar",false)
 	check(q.done("pagi") and not q.talk.is_empty(),"morning farewell starts")
-	var origin=game.player.position
-	if skip:
-		advance()
-		check(game.uni.visible,"skipping dialogue keeps Uni on the road")
-	else:
+	var origin=Vector2(424,408)
+	if not skip:
 		for i in 120:game._process(1.0/30)
-		check(game.uni.visible and game.uni.position.x<304 and game.uni.mode=="walk",
-			"Uni passes the old cutoff while Adik reads")
-		check(game.camera.position==origin,"farewell camera stays with Adik")
-		advance()
-		check(game.uni.visible,"closing dialogue mid-walk keeps Uni visible")
-	var before=game.uni.position.x
-	game._process(1.0/30)
-	check(game.uni.position.x<before and game.uni.visible,"Uni keeps walking after dialogue")
+		check(game.film.departing and not game.film.waving and game.film.leaving==0,"wait at first line")
+		for line in q.scenes.restu+[q.scenes.pagi[0]]:
+			check(is_same(q.talk[0],line),"Mak's farewell precedes boarding")
+			lines+=1
+			words+=line[1].split(" ",false).size()
+			game._process(5)
+			press(KEY_SPACE)
+		game._process(1.0)
+		check(game.film.waving and not game.film.answered,"Adik waves with the bracelet")
+	advance()
+	check(not game.uni.visible and game.player.body.visible and game.player.position==origin,"Adik stays at the stairs")
+	check(game.mak.body.visible and game.mak.position.distance_to(origin)<40,"Mak stays with Adik as the bus leaves")
+	check(game.camera.position==origin and game.camera.zoom==Vector2(2,2),"camera returns to Adik")
 	game.walk(0.05,Vector2.LEFT,false)
 	game.move_camera()
 	check(game.player.position.x<origin.x and game.camera.position==game.player.position.round(),
-		"Adik can move immediately with the camera")
-	if skip:
-		visit("rumah")
-		check(not game.uni.visible,"Uni stays outside")
-		before=game.uni.position.x
-		for i in 30:game._process(1.0/30)
-		visit("keluar")
-		check(game.uni.visible and game.uni.position.x<before,"Uni advances while Adik is indoors")
-	for i in 400:
-		if game.uni.position.x<=0:break
-		game._process(1.0/30)
-	check(game.uni.visible and game.uni.position.x<=0,"Uni is still visible as she crosses the edge")
-	for i in 30:game._process(1.0/30)
-	check(not game.uni.visible and game.uni.position.x<=-16,"Uni exits with the entire sprite")
+		"Adik can move after the bus leaves")
 
 func finish_puzzle():
 	var mode=game.panel
@@ -161,6 +162,26 @@ func finish_puzzle():
 	check(game.panel=="" and q.done(step), "auto-complete without Enter: "+step)
 	check(not q.talk.is_empty() and game.reveal==0,"first line intact after "+step)
 
+func assemble():
+	check(game.panel=="titian","bridge tools available")
+	if game.panel!="titian":return
+	press(KEY_ESCAPE)
+	press(KEY_E)
+	check(game.panel=="titian" and q.talk.is_empty(),"resume without repeating Mak's directions")
+	for key in [KEY_D,KEY_E,KEY_D,KEY_E,KEY_E,KEY_D,KEY_E,KEY_D,KEY_E,KEY_D,KEY_E]:press(key)
+	finish_puzzle()
+	check(q.talk.any(func(line):return line[0]=="Mak"),"Mak leads the family after repair")
+	advance()
+
+func excavate():
+	check(game.panel=="gali","dig the canal")
+	if game.panel!="gali":return
+	for key in [KEY_D,KEY_W,KEY_D,KEY_W,KEY_D,KEY_D,KEY_S,KEY_S,KEY_D,KEY_W]:
+		press(key)
+		press(KEY_SPACE)
+	finish_puzzle()
+	advance()
+
 func board(stage):
 	check(game.panel=="channels","open board "+str(stage))
 	if game.panel!="channels":return
@@ -169,8 +190,7 @@ func board(stage):
 	press(KEY_E)
 	check(game.panel=="channels" and q.talk.is_empty(),"resume puzzle without replaying dialogue")
 	var route=[
-		[0,1,5,6,10,11],[4,0,1,5,9,10,6,7],
-		[8,9,5,4,0,1,2,6,10,11],[0,4,8,9,5,1,2,6,10,11,7,3]
+		[0,1,5,6,10,11],[0,4,8,9,5,1,2,6,10,11,7,3]
 	][stage]
 	var b=game.channels
 	for i in route.size():
@@ -188,15 +208,16 @@ func board(stage):
 			press(KEY_E)
 	check(b.connected(),"valid route for "+str(stage))
 	finish_puzzle()
-	if stage==1:
-		check(q.talk.any(func(line):return line[0]=="Mak"),"Mak leads the family after repair")
 	advance()
 	check(game.panel=="","solved board "+str(stage))
 
 func run():
-	for profile in [[false, 1], [false, 2], [true, 1], [true, 2]]:
+	# Cross both replies with a letter alone, four other missions, all or none.
+	for profile in [[false, 1], [false, 2], [true, 1], [true, 2],
+			[false, 1, true], [false, 2, true], [true, 1, false], [true, 2, false]]:
 		var bonus: bool = profile[0]
 		var choice: int = profile[1]
+		var letter: bool = profile[2] if profile.size()==3 else bonus
 		next_task_index = 0
 		lines=0
 		words=0
@@ -239,7 +260,7 @@ func run():
 		q.talk.clear()
 		visit("keluar")
 		check(game.inside,"pack before leaving")
-		if bonus:visit("foto")
+		if bonus and choice==1 and letter:visit("foto")
 		visit("tas")
 		check(not game.mak.visible,"Mak leaves for work after briefing")
 		visit("keluar")
@@ -259,6 +280,7 @@ func run():
 		visit("tali")
 		if bonus:
 			visit("kucing")
+			if choice==1:visit("jamil")
 			visit("mangga")
 			q.act("mangga")
 			check(q.talk.size() == 1 and q.talk[0].size() == 4
@@ -292,6 +314,7 @@ func run():
 		check(game.panel=="reply","Adik must speak")
 		check(not game.extras.ember.visible and game.uni.held.texture!=null,"Uni still has bucket before their agreement")
 		press(KEY_1 if choice == 1 else KEY_2)
+		check(q.answer==choice,"remember the answer at the crossroads")
 		var expected_reply := "Ni, tigo namo ado di nampan tu" if choice == 1 else "Ni… sabananyo tadi adiak sanang"
 		check(not q.talk.is_empty() and q.talk[0][1].begins_with(expected_reply), "dialogue matches choice %d" % choice)
 		advance()
@@ -320,9 +343,10 @@ func run():
 		visit("pintu")
 		check(not q.bag.has("jernih"),"reserve cannot refill")
 		visit("bibit")
+		check(q.done("teduh"),"Adik and Uni cover the seedlings")
 		visit("rumah")
 		check(game.mak.visible,"family reunion")
-		if bonus:
+		if letter:
 			visit("surat")
 			q.act("surat")
 			check(q.talk.size() == 1 and q.talk[0].size() == 4
@@ -332,21 +356,23 @@ func run():
 			q.talk.clear()
 		visit("tas")
 		check(not q.done("tamat"),"farewell before playable morning")
-		farewell(choice==1)
+		if bonus and choice==1 and not letter:visit("foto")
+		farewell(choice==1 or not letter)
 		visit("rumah")
+		if bonus and choice==2:visit("foto")
 		game.player.position=game.spot("tas")
 		check(game.nearby()!="tas","no phantom interaction")
 		check(not game.extras.tas.visible,"Uni took her bag")
 		visit("keluar")
 		check(not game.uni.visible,"Uni stays gone after returning outside")
-		if bonus:
-			visit("jamil")
-			check(q.done("kembali"),"return Belang upstream")
+		check(game.mak.position==Vector2(696,216) and game.mak_route.is_empty(),"Mak reaches the workers if Adik goes indoors")
+		if bonus and choice==2:visit("jamil")
+		check(game.cat_companion()==bonus,"Belang follows after early or late return")
 		visit("mak")
 		visit("longsor")
-		board(2)
+		excavate()
 		visit("pintu")
-		board(3)
+		board(1)
 		press(KEY_E)
 		check(not q.talk.is_empty() and not q.talk[0][1].contains("kosong"),"restored reservoir")
 		advance()
@@ -362,13 +388,20 @@ func run():
 		var ending := ""
 		for line in q.talk:
 			ending += (line[3] if line.size() > 3 else line[1]) + "\n"
-		check(ending.contains("Nanti saat Uni menelepon") == (not bonus), "phone epilogue only without a letter")
-		check(ending.contains("Dik, suratmu Uni temukan") == bonus, "reply from rantau only with a letter")
+		check(ending.contains("Nanti saat Uni menelepon") == (not letter), "phone epilogue only without a letter")
+		check(ending.contains("Dik, suratmu Uni temukan") == letter, "reply from rantau only with a letter")
 		advance()
-		check(game.panel=="end" and q.done("tamat") and q.done("surat")==bonus,"ending")
+		check(q.done("pulih"),"Adik lifts the shade before the epilogue")
+		check(game.panel=="sawah","both endings lead to the field")
+		for frame in 260:game._process(1.0/30)
+		check(game.panel=="end" and q.done("tamat") and q.done("surat")==letter,"ending")
 		check(next_task_index == MAIN_TASKS.size(), "completes all 24 main objectives in order")
-		check(q.bonus_count()==(5 if bonus else 0),"side quests")
-		print("Letter: ", bonus, " / choice: ", choice, " / dialogue: ", lines, " lines, ", words, " words")
+		check(q.bonus_count()==(4 if bonus else 0)+int(letter),"side quests")
+		check(game.bonus_ready()==(bonus and letter),"only all five missions unlock the portrait")
+		if bonus and letter:
+			press(KEY_ENTER)
+			check(game.panel=="potret","view the family memory after TAMAT")
+		print("Letter: ", letter, " / choice: ", choice, " / missions: ",q.bonus_count()," / dialogue: ", lines, " lines, ", words, " words")
 		game.queue_free()
 		await process_frame
 	print("Failures: ",errors)
